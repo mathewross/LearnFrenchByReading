@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parlons</title>
-<meta name="claude:search" content="A language conversation partner. You chat with a tutor in French or Spanish by typing or speaking, in the target language or in English, and every message gets a correction card showing the natural way to say it, with short reasons for each mistake. Replies are read aloud, come with key vocabulary, and corrections can be saved for review. Looks like a messaging app with a deep blue header and white chat bubbles.">
+<meta name="claude:search" content="A language conversation partner. You chat with a tutor in French or Spanish by typing or speaking, in the target language or in English, and every message gets a correction card showing the natural way to say it, with short reasons for each mistake. Replies are read aloud in a choice of voices, come with key vocabulary, and corrections can be saved for review. Looks like a messaging app with a deep blue header and white chat bubbles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -104,7 +104,7 @@ select{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line
     <button class="hb icon" id="cfg" type="button" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
   <nav><button id="tchat" class="on" type="button">Conversation</button><button id="tsaved" type="button">Saved</button></nav>
 </header>
-<main id="main"><div class="col" id="log"><p class="empty">Starting your conversation…</p></div></main>
+<main id="main"><div class="col" id="log"><p class="empty">Loading…</p></div></main>
 <form id="form">
   <div class="inrow">
     <button class="rb" id="mic" type="button" aria-label="Speak" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg></button>
@@ -119,6 +119,7 @@ select{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line
   <div class="row"><label for="topic">Topic</label><select id="topic"></select></div>
   <div class="row"><span class="lbl">English translation</span><div class="seg" data-k="en"></div></div>
   <div class="row"><span class="lbl">Read replies aloud</span><div class="seg" data-k="speak"></div></div>
+  <div class="row" id="vrow"><span class="lbl">Tutor’s voice (tap one to hear it)</span><div class="seg" data-k="voice"></div></div>
   <p class="note">Language, level and topic apply when you start a new conversation. Each message uses your Claude plan’s usage.</p>
   <div class="dacts"><button class="btn pri" id="dnew" type="button">Start new conversation</button><button class="btn" id="dclose" type="button">Done</button></div>
 </dialog>
@@ -144,7 +145,9 @@ const LEVEL_STYLE = { A1: 'very short sentences, present tense, the most common 
 const ICON = { spk: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>', star: '<svg viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></svg>' };
 const MAX_TURNS = 60;
 
-let cfg = { lang: 'fr', level: 'A2', topic: 'free', en: 'tap', speak: 'on' };
+let cfg = { lang: 'fr', level: 'A2', topic: 'free', en: 'tap', speak: 'on', voice: 'airy' };
+const VOICES = [['airy', 'Airy'], ['glassy', 'Glassy'], ['buttery', 'Buttery'], ['rounded', 'Rounded']];
+const HELLO = { fr: 'Bonjour ! Je m’appelle Camille. On parle un peu ?', es: '¡Hola! Me llamo Lucía. ¿Hablamos un poco?' };
 let conv = null;            // { lang, level, topic, turns: [...] }
 let saved = [];             // [{ id, fr, said, lang, ts }]
 let view = 'chat', busy = false, error = '', ctl = null;
@@ -297,19 +300,21 @@ function send(text) {
 }
 async function say(text) {
   if (!tts || !text) return;
-  try { await tts.speak(text, { language: (conv || cfg).lang, rate: 0.95 }); } catch (e) { if (e && e.code === 'not_granted') { tts = null; paint(); } }
+  try { await tts.speak(text, { language: (conv || cfg).lang, rate: 0.95, voice: cfg.voice }); } catch (e) { if (e && e.code === 'not_granted') { tts = null; paint(); } }
 }
 const fit = () => { const t = $('input'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; };
 
 // ---------------------------------------------------------------- settings dialog
 function paintCfg() {
-  const opts = { lang: Object.keys(LANG).map((k) => [k, LANG[k].native]), level: LEVELS.map((l) => [l, l]), en: [['tap', 'Tap to show'], ['show', 'Always']], speak: [['on', 'On'], ['off', 'Off']] };
+  const opts = { lang: Object.keys(LANG).map((k) => [k, LANG[k].native]), level: LEVELS.map((l) => [l, l]), en: [['tap', 'Tap to show'], ['show', 'Always']], speak: [['on', 'On'], ['off', 'Off']], voice: VOICES };
+  $('vrow').hidden = !tts;
   document.querySelectorAll('#dlg .seg').forEach((s) => { const k = s.dataset.k; s.innerHTML = opts[k].map(([v, t]) => `<button type="button" data-v="${v}" class="${cfg[k] === v ? 'on' : ''}">${t}</button>`).join(''); });
   $('topic').innerHTML = TOPICS.map(([v, t]) => `<option value="${v}" ${cfg.topic === v ? 'selected' : ''}>${t}</option>`).join('');
 }
 document.querySelectorAll('#dlg .seg').forEach((s) => s.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   cfg[s.dataset.k] = b.dataset.v; persist(); paintCfg(); if (s.dataset.k === 'en') paint();
+  if (s.dataset.k === 'voice' && tts) tts.speak(HELLO[cfg.lang] || HELLO.fr, { language: cfg.lang, rate: 0.95, voice: cfg.voice }).catch(() => {});
 }));
 $('topic').addEventListener('change', (e) => { cfg.topic = e.target.value; persist(); });
 $('cfg').addEventListener('click', () => { paintCfg(); try { $('dlg').showModal(); } catch (e) { $('dlg').setAttribute('open', ''); } });
@@ -338,7 +343,7 @@ $('log').addEventListener('click', (e) => {
   else if (a === 'retry') { error = ''; ask(); }
   else if (a === 'start') newConv();
   else if (a === 'del') { delSaved(b.dataset.id); paint(); }
-  else if (a === 'saysaved') { const s = saved.find((x) => x.id === b.dataset.id); if (s && tts) tts.speak(s.fr, { language: s.lang || 'fr', rate: 0.95 }).catch(() => {}); }
+  else if (a === 'saysaved') { const s = saved.find((x) => x.id === b.dataset.id); if (s && tts) tts.speak(s.fr, { language: s.lang || 'fr', rate: 0.95, voice: cfg.voice }).catch(() => {}); }
 });
 
 // ---------------------------------------------------------------- microphone (dictation)
