@@ -1,6 +1,7 @@
 import { initStore, get, set, exportAll, importAll, requestPersistence } from './store.js';
 import * as tts from './tts.js';
 import { Reader } from './reader.js';
+import { viewTalk } from './talk.js';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const COLORS = ['#5f7f73', '#9b6f5a', '#5d7088', '#857550', '#8c5f6a', '#4f7c82'];
@@ -24,6 +25,9 @@ const ICON = {
   sentence: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9"/></svg>',
   quiz: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 114 2c-.9.6-1.6 1-1.6 2.2M12 16.8v.1"/></svg>',
   more: '<svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',
+  talk: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
+  mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>',
+  send: '<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>',
 };
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -115,13 +119,14 @@ function route() {
   closeSheet();
   const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
   if (a === 'read' && b) return openReader(b);
+  if (a === 'talk') { readerCleanup = viewTalk({ app, tabs, toast, esc, settings, icon: ICON, openSheet, closeSheet }); return; }
   if (a === 'saved') return viewSaved();
   if (a === 'stats') return viewStats();
   if (a === 'settings') return viewSettings();
   viewLibrary();
 }
 function tabs(active) {
-  const t = [['library', '', 'Library', ICON.book], ['saved', 'saved', 'Saved', ICON.bookmark], ['stats', 'stats', 'Progress', ICON.chart], ['settings', 'settings', 'Settings', ICON.gear]];
+  const t = [['library', '', 'Library', ICON.book], ['talk', 'talk', 'Talk', ICON.talk], ['saved', 'saved', 'Saved', ICON.bookmark], ['stats', 'stats', 'Progress', ICON.chart], ['settings', 'settings', 'Settings', ICON.gear]];
   return `<nav class="tabs">${t.map(([k, h, label, ic]) => `<a href="#/${h}" class="${active === k ? 'on' : ''}">${ic}<span>${label}</span></a>`).join('')}</nav>`;
 }
 

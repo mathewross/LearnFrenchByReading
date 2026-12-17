@@ -39,6 +39,11 @@ Each paragraph can carry a scene: `{"pic": {"id": "lea-1-train", "alt": "English
 ## Quiz and auto-listen
 Each story has an optional `quiz` array in its raw JSON (`q`, `q_en`, `o` options `{fr,en}`, `a` answer index, `why`); the build validates it. The reader shows it after you finish the story and behind the ? button. Settings → Auto-listen plays a word or sentence as soon as you tap it.
 
+## Talk (conversation practice)
+The Talk tab is a conversation partner. Write, or tap the mic and speak, in French or English. Every message you send gets a feedback card: your French corrected with a short reason for each mistake, or your English put into natural French. The tutor then replies naturally in French at your level, reads the reply aloud, and lists up to 3 new words. EN shows the translation. Save keeps a correction under Saved → Sentences. In the settings sheet you choose your level (A1–C1), a topic or role-play (café, meeting someone, your day, travel, shopping), and whether the mic listens in French or English. It follows the app language, so Spanish works too.
+
+This is the one feature that calls an API at runtime. It talks to Claude (`claude-opus-5-5`, low effort, structured JSON output) straight from the browser with **your own Anthropic API key** (console.anthropic.com → API keys). The key is stored only on the device and left out of Export progress. Speech input uses the browser's speech recognition: Chrome on Android sends the audio to Google to transcribe. Code: `docs/js/talk.js`.
+
 ## Languages
 Stories carry `"lang"` (default `fr`; Spanish uses `es`, see `content/STORY_BRIEF_ES.md`). The key `fr` in a sentence holds the target-language text. Each language has its own shared lexicon folder (`content/lexicon/` for French, `content/lexicon/<lang>/` otherwise), its own saved words, library tab and examples file, and speech voice. Spanish is a trial set of 8 A1 stories, not yet reviewed by a second pass.
 

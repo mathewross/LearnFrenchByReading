@@ -52,7 +52,7 @@ export function set(key, value) {
 }
 
 export function exportAll() {
-  return JSON.stringify({ app: 'lecture', version: 1, exported: new Date().toISOString(), data: Object.fromEntries(cache) }, null, 1);
+  return JSON.stringify({ app: 'lecture', version: 1, exported: new Date().toISOString(), data: Object.fromEntries([...cache].filter(([k]) => k !== 'apikey')) }, null, 1);
 }
 
 export function importAll(text) {
