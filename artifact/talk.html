@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parlons</title>
+<meta name="claude:search" content="A language conversation partner. You chat with a tutor in French or Spanish by typing or speaking, in the target language or in English, and every message gets a correction card showing the natural way to say it, with short reasons for each mistake. Replies are read aloud, come with key vocabulary, and corrections can be saved for review. Looks like a messaging app with a deep blue header and white chat bubbles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1428);--ink:light-dark(#141a2e,#e9ecf5);--muted:light-dark(#5d6680,#9aa3bd);
+  --band:light-dark(#1b3a8c,#13265c);--bandink:#fff;--card:light-dark(#f3f5fa,#16203d);--line:light-dark(#dfe3ee,#263256);
+  --me:light-dark(#1b3a8c,#3554b0);--red:light-dark(#d62f45,#ff6b7c);--green:light-dark(#18834f,#5fd39a);--focus:#ffb3be}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{background:var(--band);color:var(--bandink);padding:14px max(16px,4vw) 0}
+.top{display:flex;align-items:center;gap:10px;max-width:880px;margin:0 auto}
+h1{font:600 34px/1.05 Literata,Georgia,serif;margin:0}
+.sub{flex:1;font-size:14px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{background:rgba(255,255,255,.14);border:0;border-radius:22px;min-height:44px;padding:0 16px;color:#fff;font-weight:500}
+.hb.icon{width:44px;padding:0;display:grid;place-items:center}
+.hb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav{display:flex;gap:4px;max-width:880px;margin:10px auto 0}
+nav button{background:none;border:0;color:#fff;opacity:.7;padding:10px 14px;min-height:44px;border-bottom:3px solid transparent;font-weight:500}
+nav button.on{opacity:1;border-bottom-color:#fff}
+main{flex:1;overflow-y:auto;padding:16px max(16px,4vw) 20px}
+.col{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;flex-direction:column;max-width:84%}
+.me{align-self:flex-end;align-items:flex-end}
+.them{align-self:flex-start}
+.bub{padding:11px 15px;border-radius:20px;line-height:1.42}
+.me .bub{background:var(--me);color:#fff;border-bottom-right-radius:6px}
+.them .bub{background:var(--card);border-bottom-left-radius:6px;font:19px/1.45 Literata,Georgia,serif}
+.en{font:14px/1.4 Inter,system-ui,sans-serif;color:var(--muted);margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+.en[hidden]{display:none}
+.acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:18px;min-height:36px;padding:0 13px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.chip.on{background:var(--card);border-color:var(--ink)}
+.voc{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;font-size:14px;color:var(--muted)}
+.voc span{background:var(--card);border-radius:10px;padding:3px 9px}
+.voc b{color:var(--ink);font-weight:600}
+.fb{align-self:flex-end;width:min(560px,92%);border-radius:16px;padding:12px 14px;background:var(--bg);border:1.5px solid var(--red)}
+.fb.english{border-color:var(--me)}
+.fb.correct{border-color:var(--green)}
+.fh{font-size:13px;font-weight:600;color:var(--red)}
+.fb.english .fh{color:var(--me)}
+:root[data-theme=dark] .fb.english .fh{color:#9db3ff}
+.fb.correct .fh{color:var(--green)}
+.better{font:19px/1.4 Literata,Georgia,serif;margin:4px 0 2px}
+.notes{list-style:none;margin:8px 0 0;padding:0}
+.notes li{border-top:1px solid var(--line);padding:7px 0;line-height:1.35}
+.notes s{color:var(--red)}.notes b{color:var(--green)}
+.notes span{display:block;color:var(--muted);font-size:14px}
+.tip{color:var(--muted);font-size:14px;margin-top:6px}
+.typing{display:flex;gap:5px;padding:16px 18px!important}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:b 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.err{align-self:center;text-align:center;color:var(--red);font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.empty{color:var(--muted);text-align:center;padding:40px 10px;max-width:46ch;margin:0 auto}
+form{border-top:1px solid var(--line);padding:10px max(12px,4vw) calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.inrow{max-width:880px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:10px 16px;font-size:16px;line-height:1.35;max-height:140px;min-height:44px}
+.rb{width:44px;height:44px;flex:none;border-radius:50%;border:0;display:grid;place-items:center;background:var(--card)}
+.rb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rb.send{background:var(--me);color:#fff}
+.rb.live{background:var(--red);color:#fff;animation:p 1.2s infinite}
+@keyframes p{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 25%,transparent)}}
+.rb[hidden]{display:none}
+.saved{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.saved div{flex:1}
+.saved .fr{font:18px/1.4 Literata,Georgia,serif}
+.saved .said{color:var(--muted);font-size:14px;margin-top:3px}
+.x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.x{border:0;background:none;color:var(--muted);font-size:24px;line-height:1;width:44px;height:44px;flex:none}
+dialog{border:0;border-radius:20px;padding:20px;width:min(480px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,15,30,.45)}
+dialog h2{font:600 24px/1.1 Literata,Georgia,serif;margin:0 0 12px}
+.row{padding:9px 0}
+.row>label,.lbl{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 0;min-width:52px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.seg button.on{border-color:var(--me);box-shadow:inset 0 0 0 1.5px var(--me);font-weight:600}
+select{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+.dacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:44px;border-radius:22px;padding:0 18px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.btn.pri{background:var(--me);border-color:var(--me);color:#fff}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:560px){.top{flex-wrap:wrap}h1{flex:1}.sub{order:3;flex-basis:100%;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.typing i,.rb.live{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1 id="title">Parlons</h1><span class="sub" id="sub"></span>
+    <button class="hb" id="new" type="button">New</button>
+    <button class="hb icon" id="cfg" type="button" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
+  <nav><button id="tchat" class="on" type="button">Conversation</button><button id="tsaved" type="button">Saved</button></nav>
+</header>
+<main id="main"><div class="col" id="log"><p class="empty">Starting your conversation…</p></div></main>
+<form id="form">
+  <div class="inrow">
+    <button class="rb" id="mic" type="button" aria-label="Speak" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg></button>
+    <textarea id="input" rows="1" placeholder="Write in French or English…" autocomplete="off" spellcheck="false" aria-label="Your message"></textarea>
+    <button class="rb send" id="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+  </div>
+</form>
+<dialog id="dlg">
+  <h2>Settings</h2>
+  <div class="row"><span class="lbl">Language</span><div class="seg" data-k="lang"></div></div>
+  <div class="row"><span class="lbl">Your level</span><div class="seg" data-k="level"></div></div>
+  <div class="row"><label for="topic">Topic</label><select id="topic"></select></div>
+  <div class="row"><span class="lbl">English translation</span><div class="seg" data-k="en"></div></div>
+  <div class="row"><span class="lbl">Read replies aloud</span><div class="seg" data-k="speak"></div></div>
+  <p class="note">Language, level and topic apply when you start a new conversation. Each message uses your Claude plan’s usage.</p>
+  <div class="dacts"><button class="btn pri" id="dnew" type="button">Start new conversation</button><button class="btn" id="dclose" type="button">Done</button></div>
+</dialog>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LANG = {
+  fr: { name: 'French', native: 'Français', tutor: 'Camille', city: 'Paris', title: 'Parlons', past: 'passé composé' },
+  es: { name: 'Spanish', native: 'Español', tutor: 'Lucía', city: 'Madrid', title: 'Hablemos', past: 'pretérito' },
+};
+const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+const TOPICS = [
+  ['free', 'Just chat', (c) => 'Friendly small talk: how the learner is, their day, whatever comes up.'],
+  ['cafe', 'At a café', (c) => `Role-play: you are a waiter in a ${c} café and the learner is a customer ordering.`],
+  ['intro', 'Meeting someone', () => 'Role-play: you meet the learner at a friend’s party and get to know each other.'],
+  ['day', 'Your day', () => 'Ask about the learner’s day, what they did yesterday and plans for tomorrow, to practise past and future tenses.'],
+  ['travel', 'Travelling', (c) => `Role-play: the learner is a tourist in ${c} asking for directions and recommendations.`],
+  ['shop', 'At the market', () => 'Role-play: you run a market stall; the learner buys food, asks prices and quantities.'],
+  ['work', 'Work and plans', () => 'Talk about the learner’s job or studies, what they like about it and their plans.'],
+];
+const LEVEL_STYLE = { A1: 'very short sentences, present tense, the most common words', A2: 'short sentences, common words, present, past and near future', B1: 'everyday language, all common tenses, a few idioms', B2: 'natural, fluent language with idioms, still clear', C1: 'natural native-speaker language, idioms and nuance' };
+const ICON = { spk: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>', star: '<svg viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></svg>' };
+const MAX_TURNS = 60;
+
+let cfg = { lang: 'fr', level: 'A2', topic: 'free', en: 'tap', speak: 'on' };
+let conv = null;            // { lang, level, topic, turns: [...] }
+let saved = [];             // [{ id, fr, said, lang, ts }]
+let view = 'chat', busy = false, error = '', ctl = null;
+let sample = null, tts = null, dict = null, db = null, uid = null;
+
+// ---------------------------------------------------------------- storage (db per person, else this browser)
+const ls = { get(k, d) { try { const v = localStorage.getItem('parlons-' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('parlons-' + k, JSON.stringify(v)); } catch (e) {} } };
+const stateDoc = () => db.doc(`data/users/${uid}/state`);
+const savedCol = () => db.collection(`data/users/${uid}/lists/saved`);
+let saveT = null;
+function persist() {
+  ls.set('cfg', cfg); ls.set('conv', conv);
+  if (!db) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { stateDoc().set({ cfg, conv, ts: Date.now() }).catch(() => {}); }, 400);
+}
+async function loadState() {
+  cfg = { ...cfg, ...ls.get('cfg', {}) }; conv = ls.get('conv', null); saved = ls.get('saved', []);
+  if (!db) return;
+  try {
+    const snap = await Promise.race([stateDoc().get(), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 10000))]);
+    if (snap.exists) { const d = snap.data(); if (d.cfg) cfg = { ...cfg, ...d.cfg }; if (d.conv) conv = JSON.parse(JSON.stringify(d.conv)); }
+    const s = await savedCol().get();
+    if (!s.metadata || !s.metadata.fromCache || s.docs.length) saved = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => a.ts - b.ts);
+  } catch (e) { /* keep this browser's copy */ }
+}
+function addSaved(item) {
+  item.id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  saved.push(item); ls.set('saved', saved);
+  if (db) savedCol().doc(item.id).set({ fr: item.fr, said: item.said, lang: item.lang, ts: item.ts }).catch(() => {});
+}
+function delSaved(id) {
+  saved = saved.filter((s) => s.id !== id); ls.set('saved', saved);
+  if (db) savedCol().doc(id).delete().catch(() => {});
+}
+
+// ---------------------------------------------------------------- the prompt
+function prompt(c) {
+  const L = LANG[c.lang], t = TOPICS.find((x) => x[0] === c.topic) || TOPICS[0];
+  const lines = c.turns.slice(-30).map((m) => (m.role === 'user' ? `Learner: ${m.text}` : `${L.tutor}: ${m.reply}`));
+  const last = c.turns[c.turns.length - 1];
+  const opening = !last || last.role !== 'user';
+  return `You are ${L.tutor}, a warm, patient ${L.name} conversation partner from ${L.city}, talking with an English speaker who is learning ${L.name}. Their level is ${c.level} (CEFR).
+Scenario: ${t[2](L.city)}
+
+The learner may write (or speak, through speech-to-text) in English, in ${L.name}, or in a mix. Each turn you give feedback on their latest message, then continue the conversation.
+
+FEEDBACK on the learner's latest message:
+- kind "english": they wrote mostly in English. "better" = how a native speaker would naturally say exactly that in ${L.name}, at about their level. "notes" may give 1-2 useful words or structures from it ("wrong" = the English bit, "right" = the ${L.name}, "why" = a short explanation).
+- kind "corrected": they wrote in ${L.name} with mistakes (grammar, gender, agreement, conjugation, wrong word, anglicism, unnatural phrasing), or mixed English into it. "better" = the corrected, natural version of their whole message, keeping their meaning and voice. "notes" = one entry per real mistake, most important first, at most 4: "wrong" = their words, "right" = the fix, "why" = one short plain-English reason a ${c.level} learner understands.
+- kind "correct": their ${L.name} is correct and natural. "better" = a more natural or idiomatic way to say it if there is one, else their sentence unchanged. "notes" empty.
+- kind "none": only when there is no learner message yet. "better" empty, "notes" empty.
+- Ignore capitals, end punctuation and speech-to-text quirks. Missing accents count only if they change the word; mention them gently.
+- "tip": one optional sentence in English: encouragement, or a pattern worth remembering. If the learner asked a question about ${L.name} ("how do I say…", "what does … mean"), answer it here briefly. Empty string if nothing useful.
+
+REPLY: continue the conversation naturally in ${L.name} only, as a real person would. React to what they actually said, share a little about yourself, and usually end with a question. Don't repeat the correction; the learner sees it separately. Language for ${c.level}: ${LEVEL_STYLE[c.level]}. 1-3 sentences. "reply_en" = a faithful English translation of your reply.
+"vocab": up to 3 words or short phrases from your reply that a ${c.level} learner may not know, with English meanings (include the article for nouns). Empty array if none.
+
+Conversation so far:
+${lines.length ? lines.join('\n') : '(nothing yet)'}
+
+${opening ? `There is no learner message yet: open the conversation with a short greeting and a first question that fits the scenario. Feedback kind "none".` : `Give feedback on the learner's latest message ("${last.text.replace(/"/g, '\\"')}") and reply.`}
+
+Reply with only one JSON object, no other text, exactly this shape:
+{"feedback":{"kind":"none|english|corrected|correct","better":"...","notes":[{"wrong":"...","right":"...","why":"..."}],"tip":"..."},"reply":"...","reply_en":"...","vocab":[{"word":"...","en":"..."}]}`;
+}
+
+// ---------------------------------------------------------------- render
+function sub() {
+  const c = conv || cfg, L = LANG[c.lang], t = TOPICS.find((x) => x[0] === c.topic) || TOPICS[0];
+  $('title').textContent = L.title;
+  $('sub').textContent = `${L.name} · ${c.level} · ${t[1]}`;
+  $('input').placeholder = `Write in ${L.name} or English…`;
+  $('tsaved').textContent = `Saved (${saved.length})`;
+}
+function fbHtml(fb, i) {
+  if (!fb || fb.kind === 'none' || !['english', 'corrected', 'correct'].includes(fb.kind)) return '';
+  const L = LANG[conv.lang];
+  const better = String(fb.better || '').trim();
+  const head = fb.kind === 'english' ? `In ${L.name}` : fb.kind === 'correct' ? (better ? 'Correct · also natural:' : 'Correct') : 'A better way to say it';
+  const isSaved = better && saved.some((s) => s.fr === better);
+  const notes = Array.isArray(fb.notes) ? fb.notes.slice(0, 5) : [];
+  return `<div class="fb ${fb.kind}"><div class="fh">${head}</div>
+    ${better ? `<div class="better">${esc(better)}</div>` : ''}
+    ${notes.length ? `<ul class="notes">${notes.map((n) => `<li><s>${esc(n.wrong)}</s> → <b>${esc(n.right)}</b><span>${esc(n.why)}</span></li>`).join('')}</ul>` : ''}
+    ${fb.tip ? `<div class="tip">${esc(fb.tip)}</div>` : ''}
+    ${better ? `<div class="acts">${tts ? `<button class="chip" type="button" data-a="sayfb" data-i="${i}">${ICON.spk} Listen</button>` : ''}<button class="chip ${isSaved ? 'on' : ''}" type="button" data-a="save" data-i="${i}">${ICON.star} ${isSaved ? 'Saved' : 'Save'}</button></div>` : ''}</div>`;
+}
+function turnHtml(m, i) {
+  if (m.role === 'user') return `<div class="msg me"><div class="bub">${esc(m.text)}</div></div>`;
+  const vocab = Array.isArray(m.vocab) ? m.vocab.slice(0, 4) : [];
+  return `${fbHtml(m.feedback, i)}<div class="msg them"><div class="bub">${esc(m.reply)}<div class="en" ${cfg.en === 'show' ? '' : 'hidden'}>${esc(m.reply_en)}</div></div>
+    <div class="acts">${tts ? `<button class="chip" type="button" data-a="say" data-i="${i}">${ICON.spk} Listen</button>` : ''}<button class="chip" type="button" data-a="en" data-i="${i}">English</button></div>
+    ${vocab.length ? `<div class="voc">${vocab.map((v) => `<span><b>${esc(v.word)}</b> ${esc(v.en)}</span>`).join('')}</div>` : ''}</div>`;
+}
+function paint() {
+  sub();
+  const log = $('log');
+  $('tchat').classList.toggle('on', view === 'chat'); $('tsaved').classList.toggle('on', view === 'saved');
+  $('form').hidden = view !== 'chat';
+  if (view === 'saved') {
+    log.innerHTML = saved.length ? saved.slice().reverse().map((s) => `<div class="saved"><div><div class="fr">${esc(s.fr)}</div>${s.said ? `<div class="said">You said: ${esc(s.said)}</div>` : ''}</div>${tts ? `<button class="x" type="button" data-a="saysaved" data-id="${esc(s.id)}" aria-label="Listen">${ICON.spk}</button>` : ''}<button class="x" type="button" data-a="del" data-id="${esc(s.id)}" aria-label="Remove">×</button></div>`).join('')
+      : '<p class="empty">Corrections you save appear here. Read them aloud a few times a day; that’s how they stick.</p>';
+    return;
+  }
+  if (!sample) { log.innerHTML = '<p class="empty">This page needs Claude to talk with you. Open it in claude.ai or the Claude app while signed in.</p>'; return; }
+  if ((!conv || !conv.turns.length) && !busy && !error) { const L = LANG[cfg.lang]; log.innerHTML = `<div class="empty"><p>Chat with ${L.tutor}, your ${L.name} partner. Write or speak in ${L.name} or English; every message you send comes back corrected, or put into ${L.name}.</p><button class="btn pri" type="button" data-a="start">Start talking</button></div>`; return; }
+  log.innerHTML = (conv ? conv.turns.map(turnHtml).join('') : '')
+    + (busy ? '<div class="msg them"><div class="bub typing"><i></i><i></i><i></i></div></div>' : '')
+    + (error ? `<div class="err">${esc(error)} <button class="chip" type="button" data-a="retry">Try again</button></div>` : '');
+  const main = $('main'); main.scrollTop = main.scrollHeight;
+}
+
+// ---------------------------------------------------------------- talking
+const ERR = { rate_limited: 'You’ve hit a usage limit for now. Try again a bit later.', session_expired: 'Please sign in to Claude again.', refused: 'Claude declined that one. Try saying it another way.', invalid_json: 'Got a garbled answer.', empty_completion: 'Got an empty answer.', upstream_error: 'Connection hiccup.' };
+async function ask() {
+  if (!sample || busy) return;
+  busy = true; error = ''; paint();
+  ctl = new AbortController();
+  const c = conv;
+  try {
+    const out = await sample.json(prompt(c), { modelTier: 'default', cache: false, signal: ctl.signal });
+    if (!out || typeof out.reply !== 'string' || !out.reply.trim()) throw { code: 'invalid_json' };
+    if (c !== conv) return;
+    c.turns.push({ role: 'assistant', reply: out.reply, reply_en: String(out.reply_en || ''), vocab: out.vocab, feedback: out.feedback });
+    if (c.turns.length > MAX_TURNS) c.turns = c.turns.slice(-MAX_TURNS);
+    if (cfg.speak === 'on') say(out.reply);
+  } catch (e) {
+    if (e && e.code === 'cancelled') { /* new conversation */ }
+    else if (e && ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(e.code)) { sample = null; }
+    else error = (e && ERR[e.code]) || 'Something went wrong.';
+  } finally {
+    if (c === conv) { busy = false; persist(); paint(); }
+  }
+}
+function newConv() {
+  if (ctl) ctl.abort();
+  busy = false; error = '';
+  conv = { lang: cfg.lang, level: cfg.level, topic: cfg.topic, turns: [] };
+  persist(); ask();
+}
+function send(text) {
+  text = text.trim();
+  if (!text || busy || !sample) return;
+  if (!conv) conv = { lang: cfg.lang, level: cfg.level, topic: cfg.topic, turns: [] };
+  const last = conv.turns[conv.turns.length - 1];
+  if (error && last && last.role === 'user') conv.turns.pop(); // replace the message that failed
+  conv.turns.push({ role: 'user', text });
+  $('input').value = ''; fit(); persist(); ask();
+}
+async function say(text) {
+  if (!tts || !text) return;
+  try { await tts.speak(text, { language: (conv || cfg).lang, rate: 0.95 }); } catch (e) { if (e && e.code === 'not_granted') { tts = null; paint(); } }
+}
+const fit = () => { const t = $('input'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; };
+
+// ---------------------------------------------------------------- settings dialog
+function paintCfg() {
+  const opts = { lang: Object.keys(LANG).map((k) => [k, LANG[k].native]), level: LEVELS.map((l) => [l, l]), en: [['tap', 'Tap to show'], ['show', 'Always']], speak: [['on', 'On'], ['off', 'Off']] };
+  document.querySelectorAll('#dlg .seg').forEach((s) => { const k = s.dataset.k; s.innerHTML = opts[k].map(([v, t]) => `<button type="button" data-v="${v}" class="${cfg[k] === v ? 'on' : ''}">${t}</button>`).join(''); });
+  $('topic').innerHTML = TOPICS.map(([v, t]) => `<option value="${v}" ${cfg.topic === v ? 'selected' : ''}>${t}</option>`).join('');
+}
+document.querySelectorAll('#dlg .seg').forEach((s) => s.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  cfg[s.dataset.k] = b.dataset.v; persist(); paintCfg(); if (s.dataset.k === 'en') paint();
+}));
+$('topic').addEventListener('change', (e) => { cfg.topic = e.target.value; persist(); });
+$('cfg').addEventListener('click', () => { paintCfg(); try { $('dlg').showModal(); } catch (e) { $('dlg').setAttribute('open', ''); } });
+$('dclose').addEventListener('click', () => { $('dlg').close(); sub(); });
+$('dnew').addEventListener('click', () => { $('dlg').close(); view = 'chat'; newConv(); });
+$('new').addEventListener('click', () => { view = 'chat'; newConv(); });
+$('tchat').addEventListener('click', () => { view = 'chat'; paint(); });
+$('tsaved').addEventListener('click', () => { view = 'saved'; paint(); });
+
+// ---------------------------------------------------------------- chat events
+$('form').addEventListener('submit', (e) => { e.preventDefault(); send($('input').value); });
+$('input').addEventListener('input', fit);
+$('input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer:fine)').matches) { e.preventDefault(); send($('input').value); } });
+$('log').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, m = conv && conv.turns[+b.dataset.i];
+  if (a === 'say') say(m.reply);
+  else if (a === 'en') { const en = b.closest('.msg').querySelector('.en'); en.hidden = !en.hidden; }
+  else if (a === 'sayfb') say(m.feedback.better);
+  else if (a === 'save') {
+    const better = String(m.feedback.better || '').trim(); if (!better) return;
+    if (saved.some((s) => s.fr === better)) delSaved(saved.find((s) => s.fr === better).id);
+    else { const said = conv.turns[+b.dataset.i - 1]; addSaved({ fr: better, said: said && said.role === 'user' ? said.text : '', lang: conv.lang, ts: Date.now() }); }
+    paint();
+  }
+  else if (a === 'retry') { error = ''; ask(); }
+  else if (a === 'start') newConv();
+  else if (a === 'del') { delSaved(b.dataset.id); paint(); }
+  else if (a === 'saysaved') { const s = saved.find((x) => x.id === b.dataset.id); if (s && tts) tts.speak(s.fr, { language: s.lang || 'fr', rate: 0.95 }).catch(() => {}); }
+});
+
+// ---------------------------------------------------------------- microphone (dictation)
+let heard = '', listening = false;
+$('mic').addEventListener('click', () => {
+  if (!dict) return;
+  if (listening) { dict.stop().catch(() => {}); return; }
+  heard = '';
+  if (tts) try { tts.stop(); } catch (e) {}
+  dict.start().catch((e) => { if (e && e.code === 'not_granted') { dict = null; $('mic').hidden = true; } });
+});
+
+// ---------------------------------------------------------------- draft survives a reload
+window.claude?.hot?.snapshot?.(() => ({ draft: $('input').value }));
+window.claude?.hot?.ready?.((d) => { if (d && d.draft && !$('input').value) { $('input').value = d.draft; fit(); } });
+
+// ---------------------------------------------------------------- boot
+(async () => {
+  const use = (n) => (window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null));
+  const [s, t, d, store, user] = await Promise.all([use('sample'), use('tts'), use('dictation'), use('db'), use('user')]);
+  sample = s; tts = t; dict = d;
+  if (store && user) { try { uid = await user.id(); if (uid) db = store; } catch (e) {} }
+  await loadState();
+  if (dict) {
+    $('mic').hidden = false;
+    dict.onPartial(({ text }) => { $('input').value = (heard + ' ' + text).trim(); fit(); });
+    dict.onFinal(({ text }) => { heard = (heard + ' ' + text).trim(); $('input').value = heard; fit(); });
+    dict.onState(({ state }) => {
+      listening = state === 'listening';
+      $('mic').classList.toggle('live', listening);
+      $('mic').setAttribute('aria-label', listening ? 'Stop and send' : 'Speak');
+      if (!listening && heard) { const h = heard; heard = ''; send(h); }
+    });
+  }
+  paint();
+  if (sample && conv && conv.turns.length && conv.turns[conv.turns.length - 1].role === 'user') { error = 'Your last message wasn’t answered.'; paint(); }
+})();
+}
+</script>
+</body>
+</html>
