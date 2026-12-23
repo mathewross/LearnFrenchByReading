@@ -1,6 +1,7 @@
 import { initStore, get, set, exportAll, importAll, requestPersistence } from './store.js';
 import * as tts from './tts.js';
 import { Reader } from './reader.js';
+import { TERMS, GROUPS, explainNote, termCard } from './grammar.js';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const COLORS = ['#5f7f73', '#9b6f5a', '#5d7088', '#857550', '#8c5f6a', '#4f7c82'];
@@ -118,6 +119,7 @@ function route() {
   if (a === 'saved') return viewSaved();
   if (a === 'stats') return viewStats();
   if (a === 'settings') return viewSettings();
+  if (a === 'grammar') return viewGrammar();
   viewLibrary();
 }
 function tabs(active) {
@@ -125,6 +127,11 @@ function tabs(active) {
   return `<nav class="tabs">${t.map(([k, h, label, ic]) => `<a href="#/${h}" class="${active === k ? 'on' : ''}">${ic}<span>${label}</span></a>`).join('')}</nav>`;
 }
 
+function viewGrammar() {
+  app.innerHTML = `<div class="view"><h1>Grammar in plain English</h1>
+    <p class="muted" style="margin:0 0 14px">The grammar words teachers use, with what they mean and examples in English. Tap a coloured grammar label on any word to see its card.</p>
+    ${GROUPS.map(([g, title]) => `<h3 class="gh">${title}</h3>${Object.keys(TERMS).filter((k) => TERMS[k].g === g && !(settings.lang === 'es' && k === 'passesimple')).map((k) => termCard(k, settings.lang).replace(/<a href="#\/grammar"[^>]*>[^<]*<\/a>/, '')).join('')}`).join('')}</div>${tabs('settings')}`;
+}
 // ------------------------------------------------------------------ library
 function visibleStories() {
   const q = L.q.trim().toLowerCase();
@@ -322,11 +329,15 @@ async function openReader(id) {
     let lemmaLine = '';
     if (info.p === 'NOUN' && info.a) lemmaLine = `<span class="gender-${info.x}">${esc(artText(info, tk.l))}</span> · ${info.x === 'm' ? 'masculine' : 'feminine'} noun`;
     else if (differs && pos !== 'PROPN') lemmaLine = `Dictionary form: ${esc(tk.l)}`;
+    if (info.p === 'NOUN' && info.a) lemmaLine += ` <button class="tchip sm" data-a="term" data-t="gender">gender ⓘ</button>`;
+    const exn = explainNote(tk.m);
+    const noteHtml = exn ? `<div class="note chips">${exn.chips.map((c) => `<button class="tchip" data-a="term" data-t="${c.key}"><b>${esc(c.label)}</b><small>${esc(TERMS[c.key].n)}</small></button>`).join('')}${exn.person ? `<span class="tperson">${esc(exn.person)}</span>` : ''}${exn.extra ? `<span class="tperson">${esc(exn.extra)}</span>` : ''}</div>` : (tk.m ? `<div class="note">${esc(tk.m)}</div>` : '');
     const saved = !!rec.saved;
     if (settings.auto === 'on' && tts.supported()) tts.speak(surface, { rate: settings.rate });
-    openSheet(`<div class="sh-head"><span class="sh-word">${esc(surface)}</span><span class="pos">${POS[pos] || pos.toLowerCase()}</span></div>
+    openSheet(`<div class="sh-head"><span class="sh-word">${esc(surface)}</span><button class="pos tl" data-a="term" data-t="${TERMS[pos] ? pos : ''}">${POS[pos] || pos.toLowerCase()}${TERMS[pos] ? ' ⓘ' : ''}</button></div>
       <div class="gloss">${esc(gloss)}</div>
-      ${tk.m ? `<div class="note">${esc(tk.m)}</div>` : ''}
+      ${noteHtml}
+      <div class="tinfo" id="tinfo"></div>
       ${lemmaLine ? `<div class="lemma-line">${lemmaLine}</div>` : ''}
       <div class="actions">
         <button class="btn" data-a="say">${ICON.speaker} Listen</button>
@@ -336,6 +347,7 @@ async function openReader(id) {
       <div class="extra" id="extra"></div>`,
     { onClose: () => reader && reader.clearHighlights(), onClick: async (a, btn) => {
       const extra = $('#extra', sheetEl);
+      if (a === 'term') { const box = $('#tinfo', sheetEl); const key = btn.dataset.t; box.innerHTML = box.dataset.k === key ? '' : termCard(key, settings.lang); box.dataset.k = box.dataset.k === key ? '' : key; return; }
       if (a === 'say') { if (!tts.speak(surface, { rate: settings.rate })) toast(tts.status().text); else if (!tts.status().ok) toast(tts.status().text); }
       if (a === 'sent') extra.innerHTML = `<div class="ex"><div class="fr">${esc(sent.fr)}</div><div class="en">${esc(sent.en)}</div></div>`;
       if (a === 'more') {
@@ -488,6 +500,7 @@ function viewSettings() {
   const v = tts.status();
   app.innerHTML = `<div class="view"><h1>Settings</h1>
     ${new Set(lib.stories.map((x) => x.lang || 'fr')).size > 1 ? `<div class="panel"><h3>Language</h3><div class="row"><label>Learning</label><div class="seg" id="langseg">${[...new Set(lib.stories.map((x) => x.lang || 'fr'))].map((l) => `<button class="${settings.lang === l ? 'on' : ''}" data-lang="${l}">${LANGS[l] ? LANGS[l].name : l}</button>`).join('')}</div></div><div class="hint">Saved words and the library are kept separately for each language.</div></div>` : ''}
+    <div class="panel"><h3>Help</h3><div class="row"><a class="btn" href="#/grammar">Grammar in plain English</a></div><div class="hint">What “subjunctive”, “past participle”, “imperfect” and the rest actually mean, with English examples.</div></div>
     <div class="panel"><h3>Reading</h3>${displayControlsHtml()}<div class="sample" id="sample">${LANGS[settings.lang].sample}</div></div>
     <div class="panel"><h3>Listening</h3>
       ${listenRowHtml()}

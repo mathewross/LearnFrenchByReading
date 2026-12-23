@@ -153,3 +153,15 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 body.lang-es.theme-light { --bg: #fbefed; --fg: #2e2523; --muted: #8a736f; --card: #fff8f6; --line: #efd8d4; --accent: #c4636a; --hl: #f6c9c3; --hl-soft: #f9dcd7; --scrim: rgba(60,25,25,.25); }
 body.lang-es.theme-sepia { --bg: #f4e3da; --fg: #4a3329; --muted: #8f7566; --card: #faece4; --line: #e6cfc2; --accent: #b9605a; --hl: #eec1b0; --hl-soft: #f2d3c6; --scrim: rgba(70,30,15,.25); }
 body.lang-es.theme-dark { --bg: #1d1617; --fg: #dcd0cd; --muted: #937f7c; --card: #2a1f21; --line: #3a2b2d; --accent: #e59a9c; --hl: #5a3436; --hl-soft: #3f2a2b; --scrim: rgba(0,0,0,.5); }
+
+/* grammar help */
+button.pos.tl { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.note.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.tchip { display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 5px 10px; border-radius: 12px; border: 1px solid var(--accent); background: transparent; color: var(--fg); font-size: 13px; line-height: 1.25; }
+.tchip b { font-weight: 600; } .tchip small { font-size: 11px; color: var(--muted); }
+.tchip.sm { display: inline; flex-direction: row; padding: 1px 8px; font-size: 12px; margin-left: 6px; }
+.tperson { font-size: 13px; color: var(--muted); }
+.tcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 8px 0; font-size: 14.5px; line-height: 1.45; }
+.tcard p { margin: 6px 0 0; } .tex span { display: inline-block; min-width: 56px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+.tplain { color: var(--muted); } .tlink { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--accent); }
+.gh { margin: 22px 0 4px; font-size: 15px; }
