@@ -149,10 +149,6 @@ body.nopics .pic { display: none; }
 body, .sheet, .quiz, .view { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 input, textarea, select { -webkit-user-select: text; user-select: text; }
 
-/* Spanish: soft pastel red palette */
-body.lang-es.theme-light { --bg: #fbefed; --fg: #2e2523; --muted: #8a736f; --card: #fff8f6; --line: #efd8d4; --accent: #c4636a; --hl: #f6c9c3; --hl-soft: #f9dcd7; --scrim: rgba(60,25,25,.25); }
-body.lang-es.theme-sepia { --bg: #f4e3da; --fg: #4a3329; --muted: #8f7566; --card: #faece4; --line: #e6cfc2; --accent: #b9605a; --hl: #eec1b0; --hl-soft: #f2d3c6; --scrim: rgba(70,30,15,.25); }
-body.lang-es.theme-dark { --bg: #1d1617; --fg: #dcd0cd; --muted: #937f7c; --card: #2a1f21; --line: #3a2b2d; --accent: #e59a9c; --hl: #5a3436; --hl-soft: #3f2a2b; --scrim: rgba(0,0,0,.5); }
 
 /* grammar help */
 button.pos.tl { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
@@ -165,3 +161,57 @@ button.pos.tl { background: none; border: 0; padding: 0; font: inherit; font-siz
 .tcard p { margin: 6px 0 0; } .tex span { display: inline-block; min-width: 56px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
 .tplain { color: var(--muted); } .tlink { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--accent); }
 .gh { margin: 22px 0 4px; font-size: 15px; }
+
+/* ---------- feed ---------- */
+.feed { position: absolute; inset: 0 0 calc(61px + var(--safe-b)); overflow-y: scroll; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; background: #17181c; }
+.feed::-webkit-scrollbar { display: none; }
+.fs { height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.fc { position: relative; height: 100%; background: var(--c, #1d3b2c); color: #fff; padding: calc(var(--safe-t) + 54px) 24px 18px; display: flex; flex-direction: column; overflow: hidden; }
+.fbar { position: absolute; top: calc(var(--safe-t) + 12px); left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 13px; pointer-events: none; }
+.fbar span, .fbar button { background: rgba(0,0,0,.28); padding: 6px 12px; border-radius: 14px; } .fbar button { pointer-events: auto; }
+.fk { font-size: 14px; opacity: .8; margin-top: 8px; position: relative; }
+.fb { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; position: relative; scrollbar-width: none; }
+.fb::before, .fb::after { content: ''; margin: auto; }
+.fem { font-size: 60px; line-height: 1; margin-bottom: 20px; }
+.fh { font-family: var(--serif); font-size: 34px; line-height: 1.15; font-weight: 600; margin-bottom: 10px; }
+.fl { margin-bottom: 14px; }
+.feed .ff { font-family: var(--serif); font-size: 27px; line-height: 1.32; }
+.fe { display: none; font-size: 16px; line-height: 1.4; opacity: .8; margin-top: 4px; }
+.en > .fe, .fs.en .fe { display: block; }
+.fw { border-radius: 4px; } .fw.hl { background: rgba(255,220,120,.4); }
+.fsub { font-size: 17px; line-height: 1.45; opacity: .85; margin-bottom: 14px; }
+.fbtn { align-self: flex-start; margin-top: 10px; padding: 13px 22px; border-radius: 24px; background: #fff; color: #1c1d20; font-weight: 600; font-size: 16px; }
+.fback { margin-top: 12px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.3); animation: fin .3s ease; }
+.fn { margin-top: 14px; font-size: 16px; line-height: 1.45; opacity: .92; animation: fin .3s ease; }
+@keyframes fin { from { opacity: 0; transform: translateY(8px); } }
+.fo { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.fo button { text-align: left; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.14); font-size: 17px; line-height: 1.3; }
+.fo small, .copt small { display: none; font-size: 14px; opacity: .8; margin-top: 3px; } .fs.en .fo small, footer.en .copt small { display: block; }
+.fo .right { background: #fff; color: #17181c; font-weight: 600; } .fo .wrong { background: rgba(0,0,0,.35); text-decoration: line-through; } .fo .dim { opacity: .5; } .fo .chosen { background: #fff; color: #17181c; }
+.freact { margin-top: 18px; animation: fin .3s ease; }
+.ft { display: flex; gap: 10px; align-items: center; padding-top: 12px; position: relative; }
+.ft button { height: 46px; min-width: 46px; border-radius: 23px; background: rgba(255,255,255,.14); display: grid; place-items: center; font-size: 15px; } .ft .ten { padding: 0 18px; } .ft button:last-child { margin-left: auto; }
+.ft svg, .fplay svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; } .ft .on svg { fill: currentColor; }
+.fplay { width: 96px; height: 96px; border-radius: 50%; background: #fff; color: #235565; display: grid; place-items: center; margin: 0 auto 18px; flex: none; } .fplay svg { width: 42px; height: 42px; }
+.fc mark { background: rgba(255,220,120,.9); color: #17181c; border-radius: 5px; padding: 0 5px; }
+.fpic { position: absolute; inset: 0 0 auto; height: 44%; background: #5d7088 center / cover; } .storyc { --c: #24303a; }
+.storyc .fpic { height: calc(50% - 40px); } .storyc { padding-top: 0; } .storyc .fk { margin-top: calc(50dvh - 62px); } .storyc .feed .ff, .storyc .ff { font-size: 21px; } .storyc .fh { font-size: 27px; } .storyc .fl { margin-bottom: 8px; } .storyc .fb::before { margin: 0; }
+.fbub { align-self: flex-start; max-width: 88%; background: rgba(255,255,255,.16); border-radius: 18px 18px 18px 5px; padding: 12px 16px; font-size: 19px; line-height: 1.35; margin-bottom: 14px; }
+
+/* ---------- text-message stories ---------- */
+.chat { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--bg); }
+.chat header { display: flex; align-items: center; gap: 10px; padding: calc(var(--safe-t) + 10px) 14px 10px; background: var(--card); border-bottom: 1px solid var(--line); }
+.chat header svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; display: block; } .chat header div { flex: 1; min-width: 0; } .chat header b { display: block; font-size: 16px; } .chat header small { color: var(--muted); font-size: 13px; } .chat header button { font-size: 13px; color: var(--muted); padding: 8px 4px; }
+.cb { flex: 1; overflow-y: auto; padding: 16px 14px 20px; display: flex; flex-direction: column; gap: 9px; } .cb::before { content: ''; margin-top: auto; }
+.chint { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 8px; pointer-events: none; }
+.cm { max-width: 82%; padding: 10px 14px; border-radius: 19px; font-size: 18px; line-height: 1.38; animation: fin .2s ease; } .cm .fe { font-size: 15px; }
+.cm.them { align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 5px; } .cm.me { align-self: flex-end; background: #2f6f76; color: #fff; border-bottom-right-radius: 5px; }
+.cm.nar { align-self: center; max-width: 92%; text-align: center; font-family: var(--serif); font-style: italic; color: var(--muted); padding: 6px 8px; }
+.cn { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 2px; } .c0 { color: #b0564f; } .c1 { color: #3f7fae; } .c2 { color: #8d5fa8; } .c3 { color: #8a7a2c; }
+.typing { display: flex; gap: 5px; padding: 15px 16px; } .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: dot 1s infinite; } .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 60%, 100% { opacity: .3; } 30% { opacity: 1; } }
+.chat footer { min-height: 74px; padding: 10px 14px calc(14px + var(--safe-b)); background: var(--card); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.cnext, .copt { width: 100%; padding: 13px 16px; border-radius: 22px; font-size: 17px; text-align: center; } .cnext { background: #2f6f76; color: #fff; } .copt { border: 1.5px solid #2f6f76; text-align: left; line-height: 1.3; }
+.creply { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); } .creply button { padding: 2px 6px; color: var(--accent); }
+.cend { text-align: center; font-size: 15px; } .cback { text-align: center; padding: 8px; color: var(--muted); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .cm, .fback, .fn, .freact, .typing i { animation: none; } }

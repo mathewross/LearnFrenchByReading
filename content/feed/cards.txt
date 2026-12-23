@@ -1,0 +1,259 @@
+# Feed cards. "@type level emoji", then "fr || en" lines. "---" hides what follows until tapped.
+# "o:" / "o*:" = English options (o* is right). "> fr || en => fr || en" = pick a side. "n:" = short note in English.
+@fact A1 🐙
+Le poulpe a trois cœurs. || The octopus has three hearts.
+Et son sang est bleu. || And its blood is blue.
+@fact A1 🗼
+En été, la tour Eiffel est plus grande. || In summer, the Eiffel Tower is taller.
+Il fait chaud, et le métal grandit. || It's hot, and the metal expands.
+@fact A1 🦦
+Les loutres dorment sur l'eau. || Otters sleep on the water.
+Elles se tiennent parfois la main. || They sometimes hold hands.
+@fact A1 🪐
+Sur Vénus, un jour est plus long qu'une année. || On Venus, a day is longer than a year.
+Les lundis sont terribles. || Mondays are terrible.
+@fact A1 🍓
+La banane est une baie. || The banana is a berry.
+La fraise n'est pas une baie. || The strawberry is not a berry.
+Merci, la science. || Thanks, science.
+@fact A1 🟫
+Le wombat est un animal d'Australie. || The wombat is an animal from Australia.
+Il fait des crottes carrées. || It does square poos.
+Oui, carrées. || Yes, square.
+@fact A1 🐮
+Les vaches ont des amies. || Cows have friends.
+Sans leurs amies, elles sont stressées. || Without their friends, they are stressed.
+@fact A1 🦄
+L'animal national de l'Écosse est la licorne. || Scotland's national animal is the unicorn.
+Ce n'est pas une blague. || This is not a joke.
+@fact A1 🦩
+Le flamant rose est gris à la naissance. || The flamingo is grey at birth.
+Il devient rose parce qu'il mange des crevettes. || It turns pink because it eats shrimp.
+@fact A2 🥐
+Le croissant ne vient pas de France. || The croissant doesn't come from France.
+Il vient d'Autriche. || It comes from Austria.
+Ne dites pas ça à un Français. || Don't tell a French person that.
+@fact A2 🖼️
+En mille neuf cent onze, un homme a volé la Joconde. || In 1911, a man stole the Mona Lisa.
+Il est sorti du Louvre avec le tableau sous sa blouse. || He walked out of the Louvre with the painting under his smock.
+Elle est restée chez lui pendant deux ans. || She stayed at his place for two years.
+@fact A2 👑
+Le roi Charles six pensait qu'il était en verre. || King Charles VI thought he was made of glass.
+Il avait peur de se casser. || He was afraid of breaking.
+@fact A2 🐇
+On raconte que des lapins ont attaqué Napoléon. || The story goes that rabbits attacked Napoleon.
+Il y avait des centaines de lapins. || There were hundreds of rabbits.
+Les lapins ont gagné. || The rabbits won.
+@fact A2 🌙
+Cléopâtre a vécu plus près du premier homme sur la Lune || Cleopatra lived closer to the first man on the Moon
+que de la grande pyramide. || than to the Great Pyramid.
+@fact A2 🐹
+En Suisse, on ne peut pas avoir un seul cochon d'Inde. || In Switzerland, you can't have just one guinea pig.
+Il faut en avoir deux, parce qu'il a besoin d'un ami. || You have to have two, because it needs a friend.
+@fact A2 🎓
+L'université d'Oxford est plus vieille que l'Empire aztèque. || Oxford University is older than the Aztec Empire.
+@idiom A1 🐇
+Il m'a posé un lapin. || He "put a rabbit" on me.
+o: He gave me a pet
+o*: He stood me up
+o: He made me jump
+n: Poser un lapin = to not turn up to a date. No rabbits involved.
+@idiom A1 🍎
+Elle tombe dans les pommes. || She "falls in the apples".
+o*: She faints
+o: She loves fruit
+o: She trips over
+n: Tomber dans les pommes = to pass out.
+@idiom A1 🪳
+J'ai le cafard. || I "have the cockroach".
+o: I need to clean my flat
+o: I'm disgusting
+o*: I feel down
+n: Avoir le cafard = to have the blues.
+@idiom A1 🥕
+Les carottes sont cuites. || The carrots are cooked.
+o*: It's all over, nothing to be done
+o: Dinner is ready
+o: I'm really hungry
+n: Said when a situation is lost.
+@idiom A1 🌧️
+Il pleut des cordes. || It's raining ropes.
+o: It's foggy
+o*: It's pouring with rain
+o: It's nearly over
+n: The French version of "raining cats and dogs".
+@idiom A1 🐱
+J'ai un chat dans la gorge. || I have a cat in my throat.
+o: I'm telling a lie
+o: My cat is ill
+o*: My voice is croaky
+n: English speakers have a frog. The French have a cat.
+@idiom A1 🧀
+On ne va pas en faire un fromage ! || We're not going to make a cheese out of it!
+o*: Let's not make a big fuss
+o: Let's order pizza
+o: We don't have enough milk
+n: Faire tout un fromage = to make a big deal out of nothing.
+@idiom A2 🕛
+Tu cherches midi à quatorze heures. || You're looking for noon at 2 pm.
+o: You're always late
+o*: You're making it too complicated
+o: You're hungry again
+n: The answer is simple; stop overthinking.
+@idiom A1 🍞
+Ça ne mange pas de pain. || It doesn't eat bread.
+o: It's gluten free
+o: He's on a diet
+o*: It can't hurt to try
+n: It costs nothing, so why not?
+@idiom A2 🦆
+Il fait un froid de canard. || It's a duck's cold.
+o*: It's freezing
+o: The lake is nice
+o: He's acting strangely
+n: Said to come from winter duck hunting.
+@slang A1 💬
+mdr || lol
+n: Short for "mort de rire", dead from laughing. The French "lol".
+@slang A1 💬
+tkt || don't worry
+n: Short for "t'inquiète", from "ne t'inquiète pas". You'll see it in every French group chat.
+@slang A1 💬
+Du coup, on mange quoi ? || So, what are we eating?
+n: "Du coup" means "so". Real French people say it every nine seconds.
+@slang A1 💬
+C'est chelou. || That's weird.
+n: "Louche" (dodgy) said backwards: lou-che, che-lou. This backwards slang is called verlan.
+@slang A1 💬
+C'est ouf ! || That's crazy!
+n: "Fou" (crazy) backwards. Verlan again.
+@slang A1 💬
+Ouais, bof. || Yeah, meh.
+n: "Ouais" is a lazy "oui". "Bof" is a shrug you can say out loud.
+@slang A1 💬
+Je suis crevé. || I'm knackered.
+n: Literally "punctured", like a tyre. A woman writes "crevée".
+@slang A2 💬
+J'ai la flemme. || I can't be bothered.
+n: One of the most useful sentences in French.
+@slang A1 💬
+Bref. || Anyway.
+n: Use it to end a long story, or somebody else's.
+@trap A1 ⚠️
+Je suis plein. || I'm full. (Careful!)
+n: After a meal this sounds like "I'm drunk", or for an animal, pregnant. Say "J'ai bien mangé" instead.
+@trap A1 ⚠️
+Il y a des préservatifs dans la confiture ? || Are there condoms in the jam?
+n: "Préservatif" is not "preservative". You want "conservateur".
+@trap A1 ⚠️
+Je suis chaud. || I'm hot. (Not the weather!)
+n: This means "I'm up for it", sometimes in the other sense. For temperature, say "J'ai chaud".
+@trap A1 ⚠️
+Merci. || Thanks... or no thanks.
+n: If someone offers you more and you just say "merci" with a small shake of the head, it means no. To accept, say "Oui, merci" or "Avec plaisir".
+@joke A1 🤿
+Pourquoi est-ce que les plongeurs plongent en arrière ? || Why do divers dive backwards?
+---
+Parce que sinon, ils tombent dans le bateau. || Because otherwise, they fall into the boat.
+@joke A1 🍋
+Que dit un citron policier ? || What does a police lemon say?
+---
+Plus un zeste ! || Not one more zest!
+n: Police shout "Plus un geste !" (nobody move). Zeste, geste.
+@joke A1 🐸
+C'est l'histoire d'un têtard. || This is the story of a tadpole.
+Il croyait qu'il était tôt... || He thought it was early...
+---
+mais il était tard. || but it was late.
+n: Têtard (tadpole) sounds like "tôt" (early) and "tard" (late). It's awful. You're welcome.
+@joke A1 💡
+Quel est le comble pour un électricien ? || What's the worst thing for an electrician?
+---
+Ne pas être au courant. || Not being in the know.
+n: "Être au courant" = to be informed. "Le courant" = electric current.
+@joke A1 🐟
+Que fait un poisson sans yeux ? || What does a fish with no eyes do?
+---
+Il ne voit rien. Le pauvre. || It sees nothing. Poor thing.
+@riddle A1 🤔
+J'ai des dents, mais je ne mange pas. || I have teeth, but I don't eat.
+Qui suis-je ? || What am I?
+---
+Un peigne ! || A comb!
+@riddle A1 🤔
+J'ai des villes, mais pas de maisons. || I have cities, but no houses.
+J'ai de l'eau, mais pas de poissons. || I have water, but no fish.
+Qui suis-je ? || What am I?
+---
+Une carte ! || A map!
+@riddle A1 🤔
+Je suis à toi. || I'm yours.
+Mais les autres m'utilisent plus que toi. || But other people use me more than you do.
+Qui suis-je ? || What am I?
+---
+Ton nom ! || Your name!
+@riddle A2 🤔
+Plus je sèche, plus je suis mouillée. || The more I dry, the wetter I get.
+Qui suis-je ? || What am I?
+---
+Une serviette ! || A towel!
+@twist A1 🚪
+J'habite seul. || I live alone.
+Ce soir, je rentre, et je dis « bonsoir » à la maison vide. || Tonight, I come home, and I say "good evening" to the empty house.
+---
+La maison répond « bonsoir ». || The house answers "good evening".
+@twist A1 🪞
+Je souris dans le miroir. || I smile in the mirror.
+Mon reflet sourit aussi. || My reflection smiles too.
+Je pars. || I leave.
+---
+Lui, il reste. || He stays.
+@twist A1 🖍️
+Ma fille a une amie imaginaire. Elle s'appelle Rose. || My daughter has an imaginary friend. She's called Rose.
+Ma fille dessine son amie. || My daughter draws her friend.
+---
+Ma grand-mère regarde le dessin. « C'est ma sœur », dit-elle. || My grandmother looks at the drawing. "That's my sister," she says.
+@twist A1 🐕
+Dans le noir, mon chien lèche ma main. || In the dark, my dog licks my hand.
+C'est doux. Je dors bien. || It's gentle. I sleep well.
+---
+Le matin, je me souviens : mon chien est chez ma mère. || In the morning, I remember: my dog is at my mother's.
+@twist A1 💌
+Chaque matin, elle met deux tasses sur la table. || Every morning, she puts two cups on the table.
+Une pour elle, une pour son mari. || One for her, one for her husband.
+---
+Il ne boit plus de café. Mais il aime toujours l'odeur, dit-elle à sa photo. || He doesn't drink coffee any more. But he still likes the smell, she tells his photo.
+@twist A2 🚀
+Après trente ans dans l'espace, l'astronaute rentre enfin sur la Terre. || After thirty years in space, the astronaut finally comes back to Earth.
+Il ouvre la porte. Il respire. || He opens the door. He breathes.
+---
+Un panneau dit : « Fermé. Revenez demain. » || A sign says: "Closed. Come back tomorrow."
+@twist A1 🐈
+Mon chat me regarde. Il pense : || My cat is looking at me. It's thinking:
+« Pauvre humain. Il croit que c'est sa maison. » || "Poor human. He thinks it's his house."
+---
+Je pense la même chose de lui. Nous ne sommes pas d'accord. || I think the same about him. We do not agree.
+@dilemma A1 🧀
+Tu préfères... || Would you rather...
+> une vie sans fromage || a life without cheese => La France ne te parle plus. || France isn't speaking to you any more.
+> une vie sans musique || a life without music => C'est triste. Mais tu as du fromage. || That's sad. But you have cheese.
+@dilemma A1 🗣️
+Tu préfères... || Would you rather...
+> parler aux animaux || talk to animals => Ton chat a beaucoup de critiques. || Your cat has a lot of criticisms.
+> parler toutes les langues || speak every language => Alors ferme cette application ! || Then close this app!
+@dilemma A1 ⏰
+Tu préfères... || Would you rather...
+> toujours dix minutes en retard || always ten minutes late => Bravo, tu peux habiter à Paris. || Well done, you can live in Paris.
+> toujours deux heures en avance || always two hours early => Tu connais bien les chaises de la gare. || You know the station's chairs well.
+@dilemma A1 🦆
+Tu préfères combattre... || Would you rather fight...
+> un canard grand comme un cheval || a duck as big as a horse => Tu cours. Il court plus vite. || You run. It runs faster.
+> cent chevaux petits comme des canards || a hundred horses as small as ducks => C'est mignon. Puis c'est terrible. || It's cute. Then it's terrible.
+@dilemma A1 🔮
+Tu préfères connaître... || Would you rather know...
+> le jour de ta mort || the day of your death => C'est un mardi. Bonne journée ! || It's a Tuesday. Have a nice day!
+> la fin de toutes les séries || the end of every TV series => Tes amis ne t'invitent plus. || Your friends don't invite you any more.
+@dilemma A1 🥖
+Au bureau, il reste un croissant. Tu... || At the office, there's one croissant left. You...
+> manges le croissant || eat the croissant => Ton collègue pleure. Mais c'est délicieux. || Your colleague cries. But it's delicious.
+> laisses le croissant || leave the croissant => Quelqu'un mange le croissant. Il te regarde. || Someone eats the croissant. He looks at you.

@@ -1,0 +1,238 @@
+# Interactive text-message stories. "me:" is the reader; ">" lines are replies the reader can choose (=> reaction).
+== inconnu | Numéro inconnu | Unknown number | A1 | Thriller | 📵 | A stranger texts you. They know what you are about to do.
+? = Numéro inconnu
+H = Toi, hier
+# 1 | Le café | The coffee
+?: Salut. || Hi.
+?: Tu es dans ta cuisine. || You're in your kitchen.
+> Qui es-tu ? || Who are you? => ?: Pas maintenant. || Not now.
+> Oui. Et toi ? || Yes. And you? => ?: Moi aussi. C'est compliqué. || Me too. It's complicated.
+> Mauvais numéro. || Wrong number. => ?: Non. C'est le bon numéro. || No. It's the right number.
+?: Regarde ton café. || Look at your coffee.
+?: Dans dix secondes, il tombe. || In ten seconds, it falls.
+> Je prends la tasse. || I grab the cup. => *: Tu prends la tasse. Elle est trop chaude. || You grab the cup. It's too hot.
+> Ha ha. Très drôle. || Ha ha. Very funny. => ?: Cinq secondes. || Five seconds.
+*: Crac ! Le café est par terre. || Crack! The coffee is on the floor.
+?: Tu vois ? || You see?
+?: Maintenant, écoute-moi. || Now, listen to me.
+?: Ne prends pas l'ascenseur ce matin. || Don't take the lift this morning.
+# 2 | L'ascenseur | The lift
+*: Il est huit heures. Tu pars au travail. || It's eight o'clock. You're leaving for work.
+?: Prends l'escalier. S'il te plaît. || Take the stairs. Please.
+> D'accord, je prends l'escalier. || OK, I'll take the stairs. => ?: Merci. Bonne idée. || Thanks. Good idea.
+> Non. J'habite au sixième étage ! || No. I live on the sixth floor! => ?: Je sais. Moi aussi. || I know. Me too.
+*: L'ascenseur arrive. La porte s'ouvre. || The lift arrives. The door opens.
+*: Ton voisin est dans l'ascenseur. « Vous descendez ? » || Your neighbour is in the lift. "Are you going down?"
+me: Non merci. || No thanks.
+*: La porte se ferme. Puis tu entends un grand bruit. || The door closes. Then you hear a loud noise.
+*: L'ascenseur est bloqué. Ton voisin crie. || The lift is stuck. Your neighbour is shouting.
+?: Il reste là trois heures. Mais il va bien. || He stays there for three hours. But he's fine.
+me: Comment tu sais ça ? || How do you know that?
+?: Je connais cette journée. || I know this day.
+?: Je connais TOUTE cette journée. || I know this WHOLE day.
+# 3 | Qui es-tu ? | Who are you?
+*: Tu es au bureau. Tu ne travailles pas. Tu regardes ton téléphone. || You're at the office. You're not working. You're looking at your phone.
+me: Qui es-tu ? || Who are you?
+?: Pose-moi une question. Une question secrète. || Ask me a question. A secret question.
+> Quel est mon film préféré ? || What's my favourite film? => ?: Tu dis « Le Parrain ». Mais c'est « Shrek ». || You say "The Godfather". But it's "Shrek".
+> De quoi j'ai peur ? || What am I afraid of? => ?: Des pigeons. Et tu dis que c'est une blague. || Pigeons. And you say it's a joke.
+> Qu'est-ce qu'il y a dans mon sac ? || What's in my bag? => ?: Une banane. Elle a une semaine. || A banana. It's a week old.
+*: C'est vrai. Personne ne sait ça. || It's true. Nobody knows that.
+me: C'est impossible. || That's impossible.
+?: Non. C'est simple. || No. It's simple.
+?: Je suis toi. || I'm you.
+?: Je t'écris de demain. || I'm writing to you from tomorrow.
+# 4 | La boîte | The box
+*: Il est sept heures du soir. Tu rentres chez toi. || It's seven in the evening. You're going home.
+?: Il y a une boîte devant ta porte. || There's a box outside your door.
+*: C'est une petite boîte noire. Il n'y a pas de nom. || It's a small black box. There's no name.
+?: N'ouvre pas la boîte. || Don't open the box.
+> Pourquoi ? || Why? => ?: Parce que moi, je l'ai ouverte. || Because I opened it.
+> Qu'est-ce qu'il y a dans la boîte ? || What's in the box? => ?: Si je te le dis, tu l'ouvres. || If I tell you, you'll open it.
+> Trop tard, j'ouvre. || Too late, I'm opening it. => ?: Je sais. Je te connais. || I know. I know you.
+*: La boîte fait un petit bruit. Bzzz. Bzzz. || The box makes a little noise. Bzzz. Bzzz.
+?: Ne réponds pas. || Don't answer.
+me: La boîte... elle sonne ? || The box... it's ringing?
+?: Elle sonne toujours à cette heure. || It always rings at this time.
+# 5 | Bzzz | Bzzz
+*: Il est minuit. Tu es devant la boîte. || It's midnight. You're in front of the box.
+*: Bzzz. Bzzz. || Bzzz. Bzzz.
+> J'ouvre la boîte. || I open the box. => *: Tes mains tremblent. || Your hands are shaking.
+> Je mets la boîte à la poubelle. || I put the box in the bin. => *: Cinq minutes plus tard, la boîte est sur ta table. || Five minutes later, the box is on your table.
+*: Tu ouvres la boîte. || You open the box.
+*: Dans la boîte, il y a un téléphone. || In the box, there's a phone.
+*: C'est ton téléphone. Le même. Avec la même photo. || It's your phone. The same one. With the same photo.
+me: Pourquoi il y a deux téléphones ? || Why are there two phones?
+?: Regarde les contacts. || Look at the contacts.
+*: Il y a un seul numéro dans le téléphone. || There's only one number in the phone.
+*: C'est ton numéro. || It's your number.
+?: Tu comprends maintenant ? || Do you understand now?
+# 6 | Demain | Tomorrow
+*: Il est sept heures du matin. Tu ne dors pas. || It's seven in the morning. You're not asleep.
+?: C'est mon dernier message. || This is my last message.
+?: Maintenant, c'est à toi. || Now it's your turn.
+*: Le numéro inconnu disparaît. || The unknown number disappears.
+*: Tu prends l'autre téléphone. Sur l'écran, il y a la date. || You pick up the other phone. On the screen, there's the date.
+*: C'est la date d'hier. || It's yesterday's date.
+*: Hier, à cette heure, tu prépares un café dans ta cuisine. || Yesterday, at this time, you're making a coffee in your kitchen.
+> Salut. || Hi. => *: Message envoyé. || Message sent.
+> Bois du thé aujourd'hui ! || Drink tea today! => *: Le message change tout seul. Il dit : « Salut. » || The message changes all by itself. It says: "Hi."
+me: Tu es dans ta cuisine. || You're in your kitchen.
+*: Trois petits points. Quelqu'un écrit... || Three little dots. Someone is typing...
+H: Qui es-tu ? || Who are you?
+*: Fin. Ou peut-être le début. || The end. Or maybe the beginning.
+
+== immeuble | Le groupe de l'immeuble | The building group chat | A2 | Comedy | 🐐 | You just moved in. There is a goat in the lift.
+P = Mme Petit (gardienne)
+K = Karim (3e étage)
+Z = Zoé (5e étage)
+L = M. Lebrun (1er étage)
+# 1 | La chèvre | The goat
+P: Bonjour à tous. Une question simple. || Hello everyone. A simple question.
+P: Pourquoi y a-t-il une chèvre dans l'ascenseur ? || Why is there a goat in the lift?
+K: Une quoi ? || A what?
+P: Une chèvre, Karim. Un animal. Avec des cornes. || A goat, Karim. An animal. With horns.
+Z: mdr || lol
+L: Ce n'est pas drôle, Zoé. Elle a mangé mon journal. || It's not funny, Zoé. It ate my newspaper.
+> Elle est mignonne ? || Is it cute? => Z: Très mignonne. J'ai pris une photo. || Very cute. I took a photo.
+> Je prends l'escalier. || I'll take the stairs. => P: Bonne idée. Elle ne veut pas sortir. || Good idea. It doesn't want to come out.
+> Ce n'est pas ma chèvre. || It's not my goat. => L: C'est exactement ce que dit un coupable. || That's exactly what a guilty person says.
+K: Elle a un collier ? || Does it have a collar?
+Z: Oui ! Il y a un nom sur le collier. || Yes! There's a name on the collar.
+Z: Elle s'appelle... Madame Petit. || It's called... Madame Petit.
+P: PARDON ? || EXCUSE ME?
+# 2 | L'enquête | The investigation
+P: Je ne suis pas une chèvre. || I am not a goat.
+K: Personne n'a dit ça. || Nobody said that.
+P: Qui a donné MON nom à cette chèvre ? || Who gave MY name to this goat?
+Z: Elle a mangé le tapis du deuxième étage. || It ate the second-floor rug.
+K: Elle a bon goût. Ce tapis était horrible. || It has good taste. That rug was horrible.
+L: C'était MON tapis. || That was MY rug.
+> On appelle la police ? || Shall we call the police? => K: Pour dire quoi ? « Bonjour, une chèvre habite ici » ? || To say what? "Hello, a goat lives here"?
+> On lui donne une carotte ? || Shall we give it a carrot? => Z: Elle préfère les chaussures de Karim. || It prefers Karim's shoes.
+> Qui a une caméra ? || Who has a camera? => P: Moi. Il y a une caméra dans l'entrée. || Me. There's a camera in the entrance.
+P: J'ai regardé la vidéo. || I've watched the video.
+P: À trois heures du matin, un homme est entré avec la chèvre. || At three in the morning, a man came in with the goat.
+P: Il portait un chapeau. Et un pyjama bleu avec des canards. || He was wearing a hat. And blue pyjamas with ducks on.
+K: Monsieur Lebrun... vous n'avez pas un pyjama avec des canards ? || Monsieur Lebrun... don't you have pyjamas with ducks on?
+*: M. Lebrun a quitté le groupe. || M. Lebrun has left the group.
+# 3 | Le retour de M. Lebrun | The return of M. Lebrun
+*: M. Lebrun a rejoint le groupe. || M. Lebrun has joined the group.
+L: D'accord. Je peux expliquer. || OK. I can explain.
+L: Samedi, je suis allé chez mon frère, à la campagne. || On Saturday, I went to my brother's, in the countryside.
+L: On a joué aux cartes. J'ai gagné. || We played cards. I won.
+K: Vous avez gagné de l'argent ? || Did you win money?
+L: Non. || No.
+L: J'ai gagné une chèvre. || I won a goat.
+> Félicitations ! || Congratulations! => L: Merci. Enfin quelqu'un de gentil. || Thank you. Someone nice at last.
+> Vous êtes fou. || You're mad. => L: Un peu. Mais je joue très bien aux cartes. || A bit. But I play cards very well.
+> Et le pyjama ? || And the pyjamas? => L: Il était tard. Ne me jugez pas. || It was late. Don't judge me.
+P: Et pourquoi elle s'appelle Madame Petit ? || And why is it called Madame Petit?
+L: Parce qu'elle crie tout le temps. || Because it shouts all the time.
+Z: Oh non. || Oh no.
+K: Je vais chercher du pop-corn. || I'm going to get some popcorn.
+P: Monsieur Lebrun. Dans mon bureau. MAINTENANT. || Monsieur Lebrun. In my office. NOW.
+# 4 | Le vote | The vote
+P: On vote. La chèvre reste ou la chèvre part ? || We're voting. Does the goat stay or does the goat go?
+Z: Elle reste ! || It stays!
+K: Elle a mangé mes chaussures. Mais... elle reste. || It ate my shoes. But... it stays.
+L: Elle reste. Elle dort dans mon salon. Elle adore la télé. || It stays. It sleeps in my living room. It loves the telly.
+P: Elle part. || It goes.
+> Elle reste ! || It stays! => Z: OUI ! || YES!
+> Elle part. || It goes. => L: Quel monstre. || What a monster.
+> Je ne sais pas. || I don't know. => K: Un peu de courage ! || A bit of courage!
+Z: La chèvre a gagné ! || The goat has won!
+P: Très bien. Mais elle change de nom. || Fine. But it changes its name.
+K: Ascenseur ! || Lift!
+*: La chèvre s'appelle maintenant Ascenseur. || The goat is now called Lift.
+P: Attendez. J'entends un bruit au quatrième étage. || Wait. I can hear a noise on the fourth floor.
+Z: Au quatrième ? Mais personne n'habite au quatrième... || On the fourth? But nobody lives on the fourth...
+# 5 | Le quatrième étage | The fourth floor
+P: Je suis devant la porte. J'entends de la musique. || I'm outside the door. I can hear music.
+L: C'est impossible. Cet appartement est vide depuis dix ans. || That's impossible. That flat has been empty for ten years.
+K: N'entrez pas ! || Don't go in!
+Z: Entrez ! || Go in!
+> Frappez à la porte. || Knock on the door. => P: J'ai frappé. La musique s'est arrêtée. || I knocked. The music stopped.
+> Appelez quelqu'un ! || Call someone! => P: Je SUIS quelqu'un. J'entre. || I AM someone. I'm going in.
+> Où est la chèvre ? || Where's the goat? => Z: Bonne question... || Good question...
+P: La porte est ouverte. Il y a des bougies et des verres. || The door is open. There are candles and glasses.
+P: Et la chèvre. Avec un chapeau de fête. || And the goat. With a party hat.
+K: Surprise ! || Surprise!
+Z: Bon anniversaire, Madame Petit ! || Happy birthday, Madame Petit!
+L: Montez tous ! Il y a du gâteau ! || Come up, everyone! There's cake!
+P: Vous êtes tous fous. || You're all mad.
+P: ... Merci. Je pleure un peu. || ... Thank you. I'm crying a bit.
+Z: Attention, la chèvre a mangé le gâteau. || Careful, the goat has eaten the cake.
+
+== colis | Le colis | The package | A2 | Spy comedy | 🕶️ | A spy has the wrong number. You could just tell him.
+R = Le Renard
+# 1 | Mauvais numéro | Wrong number
+R: Le colis est prêt. || The package is ready.
+> Quel colis ? || What package? => R: Très drôle. Pas de questions au téléphone. || Very funny. No questions on the phone.
+> C'est un mauvais numéro. || This is a wrong number. => R: Ha ! Toujours prudent. C'est bien. || Ha! Always careful. That's good.
+> Parfait. || Perfect. => R: Je savais que c'était toi. || I knew it was you.
+R: Rendez-vous demain à midi. Le café en face de la gare. || Meet tomorrow at noon. The café opposite the station.
+R: Cherche le manteau rouge. || Look for the red coat.
+R: Tu demandes : « Est-ce que les canards sont gris ? » || You ask: "Are the ducks grey?"
+me: Les canards ? || The ducks?
+R: C'est le code. Tu as oublié le code ? || It's the code. Have you forgotten the code?
+> Non, bien sûr que non. || No, of course not. => R: Ouf. || Phew.
+> C'est un code stupide. || It's a stupid code. => R: C'est toi qui as choisi le code ! || You're the one who chose the code!
+R: Et viens sans le chien. || And come without the dog.
+me: Je n'ai pas de chien. || I don't have a dog.
+R: Exactement. Excellente réponse. || Exactly. Excellent answer.
+# 2 | Trois manteaux rouges | Three red coats
+*: Il est midi. Tu es dans le café. La curiosité est trop forte. || It's noon. You're in the café. You're too curious.
+*: Mais trois personnes portent un manteau rouge. || But three people are wearing a red coat.
+R: Je te vois. Ne tourne pas la tête. || I can see you. Don't turn your head.
+> Tu es où ? || Where are you? => R: Si je te le dis, ce n'est plus un secret. || If I tell you, it's not a secret any more.
+> Il y a TROIS manteaux rouges ! || There are THREE red coats! => R: Trois ? Ah. C'est un problème. || Three? Ah. That's a problem.
+> Je rentre chez moi. || I'm going home. => R: Impossible. Le serveur travaille pour nous. || Impossible. The waiter works for us.
+*: Une vieille dame en manteau rouge te regarde. || An old lady in a red coat is looking at you.
+*: Tu demandes : « Est-ce que les canards sont gris ? » || You ask: "Are the ducks grey?"
+*: Elle répond : « Seulement le mardi. » || She answers: "Only on Tuesdays."
+R: Bravo ! C'est la bonne réponse. || Well done! That's the right answer.
+*: La vieille dame te donne un sac. Il est lourd. Et il sent très mauvais. || The old lady gives you a bag. It's heavy. And it smells very bad.
+R: Surtout, n'ouvre pas le sac. || Whatever you do, don't open the bag.
+# 3 | Dans le bus | On the bus
+*: Tu es dans le bus avec le sac. Tout le monde te regarde. || You're on the bus with the bag. Everyone is looking at you.
+me: Pourquoi est-ce que le sac sent si mauvais ? || Why does the bag smell so bad?
+R: C'est normal. Il a trois ans. || That's normal. It's three years old.
+> QUI a trois ans ?! || WHO is three years old?! => R: Pas « qui ». « Quoi ». || Not "who". "What".
+> J'ouvre le sac. || I'm opening the bag. => R: NON. Pas dans le bus. Pense aux enfants. || NO. Not on the bus. Think of the children.
+> C'est illégal ? || Is it illegal? => R: Dans ma famille, oui. || In my family, yes.
+R: Écoute bien. Des gens cherchent ce sac. || Listen carefully. Some people are looking for this bag.
+R: Un homme avec une moustache. Et une femme avec un parapluie. || A man with a moustache. And a woman with an umbrella.
+*: Devant toi, il y a un homme avec une moustache. || In front of you, there's a man with a moustache.
+*: À côté de lui, une femme tient un parapluie. Il ne pleut pas. || Next to him, a woman is holding an umbrella. It isn't raining.
+me: Ils sont dans le bus. || They're on the bus.
+R: Descends. MAINTENANT. || Get off. NOW.
+# 4 | La vérité | The truth
+*: Tu cours. Tu entres dans un magasin et tu fermes la porte. || You run. You go into a shop and close the door.
+me: Dis-moi la vérité. Qu'est-ce qu'il y a dans ce sac ? || Tell me the truth. What's in this bag?
+R: D'accord. || OK.
+R: C'est le meilleur fromage du monde. || It's the best cheese in the world.
+R: La recette est secrète depuis deux cents ans. || The recipe has been secret for two hundred years.
+> Un FROMAGE ? || A CHEESE? => R: Pas « un » fromage. LE fromage. || Not "a" cheese. THE cheese.
+> J'ai couru pour ça ? || I ran for that? => R: Des gens ont fait pire pour ce fromage. || People have done worse for this cheese.
+> Je peux goûter ? || Can I taste it? => R: Non ! ... C'est bon ? || No! ... Is it good?
+R: Demain, il y a un grand concours à Paris. || Tomorrow there's a big competition in Paris.
+R: L'homme à la moustache gagne tous les ans. Il triche. || The man with the moustache wins every year. He cheats.
+R: Cette année, ma grand-mère va gagner. || This year, my grandmother is going to win.
+me: La vieille dame du café ? || The old lady from the café?
+R: Oui. Elle a quatre-vingt-dix ans. Et elle est très en colère. || Yes. She's ninety. And she's very angry.
+# 5 | Le concours | The competition
+*: C'est le jour du concours. Tu arrives avec le sac. || It's the day of the competition. You arrive with the bag.
+*: L'homme à la moustache est là. Il sourit. || The man with the moustache is there. He's smiling.
+*: « Donnez-moi ce sac », dit-il. || "Give me that bag," he says.
+> Jamais ! || Never! => *: Tu cours entre les tables. Un camembert tombe. || You run between the tables. A camembert falls.
+> « Est-ce que les canards sont gris ? » || "Are the ducks grey?" => *: Il ne comprend pas. Tu passes devant lui. || He doesn't understand. You walk past him.
+> Je lui donne mon déjeuner. || I give him my lunch. => *: Il ouvre le sac. C'est un sandwich au thon. Il crie. || He opens the bag. It's a tuna sandwich. He shouts.
+*: La grand-mère pose le fromage sur la table. Le juge goûte. || The grandmother puts the cheese on the table. The judge tastes it.
+*: Silence. Puis le juge pleure. || Silence. Then the judge cries.
+R: On a gagné ! ON A GAGNÉ ! || We won! WE WON!
+me: Bravo ! Mais tu sais... c'était un mauvais numéro. || Well done! But you know... it was a wrong number.
+R: Je sais. Depuis le premier jour. || I know. Since the first day.
+me: Quoi ?! Pourquoi moi ? || What?! Why me?
+R: Parce que tu as répondu. || Because you answered.
+R: Dîner chez ma grand-mère dimanche ? Apporte du pain. || Dinner at my grandmother's on Sunday? Bring some bread.

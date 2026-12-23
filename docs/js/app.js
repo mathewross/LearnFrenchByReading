@@ -1,14 +1,13 @@
 import { initStore, get, set, exportAll, importAll, requestPersistence } from './store.js';
 import * as tts from './tts.js';
 import { Reader } from './reader.js';
+import { createFeed } from './feed.js';
 import { TERMS, GROUPS, explainNote, termCard } from './grammar.js';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const COLORS = ['#5f7f73', '#9b6f5a', '#5d7088', '#857550', '#8c5f6a', '#4f7c82'];
 const THEME_COLORS = { light: '#f6f4ef', sepia: '#f1e7d0', dark: '#17181a' };
-const THEME_COLORS_ES = { light: '#fbefed', sepia: '#f4e3da', dark: '#1d1617' };
-const DEFAULTS = { theme: 'light', font: 'serif', size: 20, lh: 1.6, margin: 22, rate: 0.9, pics: 'on', auto: 'off', lang: 'fr' };
-const LANGS = { fr: { name: 'Français', en: 'French', test: 'Bonjour ! Il fait beau à Paris aujourd’hui.', sample: 'Il fait beau à Paris. Léa mange un croissant.' }, es: { name: 'Español', en: 'Spanish', test: '¡Hola! Hoy hace sol en Madrid.', sample: 'Hoy hace sol en Madrid. Ana toma un café.' } };
+const DEFAULTS = { theme: 'light', font: 'serif', size: 20, lh: 1.6, margin: 22, rate: 0.9, pics: 'on', auto: 'off' };
 const POS = { NOUN: 'noun', VERB: 'verb', ADJ: 'adjective', ADV: 'adverb', PRON: 'pronoun', DET: 'determiner', PREP: 'preposition', CONJ: 'conjunction', INTJ: 'interjection', EXPR: 'expression', NUM: 'number', PROPN: 'name', AUX: 'auxiliary' };
 
 const ICON = {
@@ -24,6 +23,8 @@ const ICON = {
   gear: '<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
   sentence: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9"/></svg>',
   quiz: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 114 2c-.9.6-1.6 1-1.6 2.2M12 16.8v.1"/></svg>',
+  feed: '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="2.5"/><path d="M10 9.5v5l4-2.5z"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0112 7.4 4.2 4.2 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
   more: '<svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',
 };
 
@@ -32,7 +33,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const app = $('#app');
 let lib = null;
 let settings = { ...DEFAULTS };
-const examplesByLang = {};
+let examples = null;
 const storyCache = new Map();
 const L = { q: '', level: 'All', sort: 'recommended' };
 
@@ -47,10 +48,10 @@ function toast(msg) {
 }
 function applySettings() {
   const s = settings, r = document.documentElement.style;
-  document.body.className = 'theme-' + s.theme + (s.lang === 'es' ? ' lang-es' : '') + (s.pics === 'off' ? ' nopics' : '');
+  document.body.className = 'theme-' + s.theme + (s.pics === 'off' ? ' nopics' : '');
   r.setProperty('--fs', s.size + 'px'); r.setProperty('--lh', s.lh); r.setProperty('--margin', s.margin + 'px');
   r.setProperty('--rfont', s.font === 'sans' ? 'var(--ui)' : 'var(--serif)');
-  $('#theme-color').content = (s.lang === 'es' ? THEME_COLORS_ES : THEME_COLORS)[s.theme];
+  $('#theme-color').content = THEME_COLORS[s.theme];
 }
 function saveSettings() { set('settings', settings); applySettings(); }
 
@@ -63,16 +64,11 @@ async function loadStory(id) {
   return s;
 }
 async function loadExamples() {
-  const l = settings.lang;
-  if (examplesByLang[l]) return examplesByLang[l];
-  try { examplesByLang[l] = await (await fetch(l === 'fr' ? 'data/examples.json' : `data/examples_${l}.json`)).json(); } catch (e) { examplesByLang[l] = {}; }
-  return examplesByLang[l];
+  if (!examples) { try { examples = await (await fetch('data/examples.json')).json(); } catch (e) { return {}; } }
+  return examples;
 }
 
-const wkey = () => (settings.lang === 'fr' ? 'words' : 'words_' + settings.lang);
-const words = () => get(wkey(), {});
-const inLang = (st) => (st.lang || 'fr') === settings.lang;
-function setLang(l) { settings.lang = l; saveSettings(); tts.setLang(l); L.level = 'All'; L.q = ''; }
+const words = () => get('words', {});
 const progress = () => get('progress', {});
 function coverage(entry) {
   if (!entry.lx.length) return 1;
@@ -109,35 +105,86 @@ function closeSheet() {
   const c = sheetClosed; sheetClosed = null; if (c) c();
 }
 
+// ------------------------------------------------------------------ word sheet (reader, feed and chats)
+function wordSheet({ tk, info, surface, sent, src, onClose }) {
+    const pos = tk.p || info.p; const gloss = tk.g || info.g;
+    const W = words(); const rec = W[tk.l] || (W[tk.l] = {});
+    if (pos !== 'PROPN') { rec.looked = (rec.looked || 0) + 1; rec.known = false; rec.cue = { g: gloss, p: pos, form: surface, fr: sent.fr, en: sent.en }; rec.box = 0; rec.due = Date.now() + 3 * 60e3; set('words', W); }
+    const differs = tk.l.toLowerCase() !== surface.toLowerCase().replace(/’/g, "'");
+    let lemmaLine = '';
+    if (info.p === 'NOUN' && info.a) lemmaLine = `<span class="gender-${info.x}">${esc(artText(info, tk.l.replace(/_n$/, '')))}</span> · ${info.x === 'm' ? 'masculine' : 'feminine'} noun`;
+    else if (differs && pos !== 'PROPN') lemmaLine = `Dictionary form: ${esc(tk.l.replace(/_n$/, ''))}`;
+    if (info.p === 'NOUN' && info.a) lemmaLine += ` <button class="tchip sm" data-a="term" data-t="gender">gender ⓘ</button>`;
+    const exn = explainNote(tk.m);
+    const noteHtml = exn ? `<div class="note chips">${exn.chips.map((c) => `<button class="tchip" data-a="term" data-t="${c.key}"><b>${esc(c.label)}</b><small>${esc(TERMS[c.key].n)}</small></button>`).join('')}${exn.person ? `<span class="tperson">${esc(exn.person)}</span>` : ''}${exn.extra ? `<span class="tperson">${esc(exn.extra)}</span>` : ''}</div>` : (tk.m ? `<div class="note">${esc(tk.m)}</div>` : '');
+    const saved = !!rec.saved;
+    if (settings.auto === 'on' && tts.supported()) tts.speak(surface, { rate: settings.rate });
+    openSheet(`<div class="sh-head"><span class="sh-word">${esc(surface)}</span><button class="pos tl" data-a="term" data-t="${TERMS[pos] ? pos : ''}">${POS[pos] || pos.toLowerCase()}${TERMS[pos] ? ' ⓘ' : ''}</button></div>
+      <div class="gloss">${esc(gloss)}</div>
+      ${noteHtml}
+      <div class="tinfo" id="tinfo"></div>
+      ${lemmaLine ? `<div class="lemma-line">${lemmaLine}</div>` : ''}
+      <div class="actions">
+        <button class="btn" data-a="say">${ICON.speaker} Listen</button>
+        <button class="btn" data-a="sent">${ICON.sentence} Sentence</button>
+        <button class="btn" data-a="more">${ICON.more} Examples</button>
+        <button class="btn ${saved ? 'on' : ''}" data-a="save">${ICON.star} <span>${saved ? 'Saved' : 'Save'}</span></button></div>
+      <div class="extra" id="extra"></div>`,
+    { onClose, onClick: async (a, btn) => {
+      const extra = $('#extra', sheetEl);
+      if (a === 'term') { const box = $('#tinfo', sheetEl); const key = btn.dataset.t; box.innerHTML = box.dataset.k === key ? '' : termCard(key, 'fr'); box.dataset.k = box.dataset.k === key ? '' : key; return; }
+      if (a === 'say') { if (!tts.speak(surface, { rate: settings.rate })) toast(tts.status().text); else if (!tts.status().ok) toast(tts.status().text); }
+      if (a === 'sent') extra.innerHTML = `<div class="ex"><div class="fr">${esc(sent.fr)}</div><div class="en">${esc(sent.en)}</div></div>`;
+      if (a === 'more') {
+        const ex = await loadExamples();
+        const list = (ex[tk.l] || []).filter((x) => x.fr !== sent.fr).slice(0, 4);
+        extra.innerHTML = list.length ? list.map((x) => `<div class="ex"><div class="fr">${esc(x.fr)}</div><div class="en">${esc(x.en)}</div></div>`).join('')
+          : '<div class="muted">No other sentences with this word in the library yet.</div>';
+      }
+      if (a === 'save') {
+        const W2 = words(); const r = W2[tk.l] || (W2[tk.l] = {});
+        if (r.saved) { delete r.saved; delete r.ctx; btn.classList.remove('on'); $('span', btn).textContent = 'Save'; }
+        else {
+          r.saved = Date.now(); r.known = false;
+          r.ctx = { form: surface, g: gloss, p: pos, a: info.a ? artText(info, tk.l) : '', fr: sent.fr, en: sent.en, story: src };
+          btn.classList.add('on'); $('span', btn).textContent = 'Saved';
+        }
+        set('words', W2);
+      }
+    } });
+  }
+
 // ------------------------------------------------------------------ router
-let reader = null, story = null, readerCleanup = null;
+let reader = null, story = null, readerCleanup = null, feed = null, homeHash = '#/';
 function route() {
   if (readerCleanup) { readerCleanup(); readerCleanup = null; }
   closeSheet();
-  const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
+  const [a, b, c] = location.hash.replace(/^#\/?/, '').split('/');
   if (a === 'read' && b) return openReader(b);
+  homeHash = a === 'library' ? '#/library' : '#/';
   if (a === 'saved') return viewSaved();
   if (a === 'stats') return viewStats();
   if (a === 'settings') return viewSettings();
   if (a === 'grammar') return viewGrammar();
-  viewLibrary();
+  if (a === 'library') return viewLibrary();
+  if (a === 'chat' && b) { readerCleanup = feed.chat(b, +c || 1); return; }
+  readerCleanup = feed.view();
 }
 function tabs(active) {
-  const t = [['library', '', 'Library', ICON.book], ['saved', 'saved', 'Saved', ICON.bookmark], ['stats', 'stats', 'Progress', ICON.chart], ['settings', 'settings', 'Settings', ICON.gear]];
+  const t = [['feed', '', 'Feed', ICON.feed], ['library', 'library', 'Library', ICON.book], ['saved', 'saved', 'Saved', ICON.bookmark], ['stats', 'stats', 'Progress', ICON.chart], ['settings', 'settings', 'Settings', ICON.gear]];
   return `<nav class="tabs">${t.map(([k, h, label, ic]) => `<a href="#/${h}" class="${active === k ? 'on' : ''}">${ic}<span>${label}</span></a>`).join('')}</nav>`;
 }
 
 function viewGrammar() {
   app.innerHTML = `<div class="view"><h1>Grammar in plain English</h1>
     <p class="muted" style="margin:0 0 14px">The grammar words teachers use, with what they mean and examples in English. Tap a coloured grammar label on any word to see its card.</p>
-    ${GROUPS.map(([g, title]) => `<h3 class="gh">${title}</h3>${Object.keys(TERMS).filter((k) => TERMS[k].g === g && !(settings.lang === 'es' && k === 'passesimple')).map((k) => termCard(k, settings.lang).replace(/<a href="#\/grammar"[^>]*>[^<]*<\/a>/, '')).join('')}`).join('')}</div>${tabs('settings')}`;
+    ${GROUPS.map(([g, title]) => `<h3 class="gh">${title}</h3>${Object.keys(TERMS).filter((k) => TERMS[k].g === g && TERMS[k].fr).map((k) => termCard(k, 'fr').replace(/<a href="#\/grammar"[^>]*>[^<]*<\/a>/, '')).join('')}`).join('')}</div>${tabs('settings')}`;
 }
 // ------------------------------------------------------------------ library
 function visibleStories() {
   const q = L.q.trim().toLowerCase();
   const P = progress();
   let list = lib.stories.filter((s) => {
-    if (!inLang(s)) return false;
     if (L.level !== 'All' && s.level !== L.level) return false;
     if (!q) return true;
     const ser = s.series && lib.series[s.series] ? lib.series[s.series].title : '';
@@ -172,9 +219,7 @@ function cardHtml(s) {
     ${P.frac ? `<div class="bar-prog"><i style="width:${Math.round(P.frac * 100)}%"></i></div>` : ''}</div></button>`;
 }
 function viewLibrary() {
-  const langs = [...new Set(lib.stories.map((x) => x.lang || 'fr'))];
   app.innerHTML = `<div class="view"><h1>Lecture</h1>
-    ${langs.length > 1 ? `<div class="chips" id="langs">${langs.map((l) => `<button class="chip ${settings.lang === l ? 'on' : ''}" data-lang="${l}">${LANGS[l] ? LANGS[l].name : l}</button>`).join('')}</div>` : ''}
     <input class="search" id="q" type="search" placeholder="Search title, topic or series" value="${esc(L.q)}" autocomplete="off">
     <div class="chips" id="chips">${['All', ...LEVELS].map((l) => `<button class="chip ${L.level === l ? 'on' : ''}" data-l="${l}">${l}</button>`).join('')}</div>
     <div class="toolbar"><span id="count"></span><label>Sort&nbsp;<select id="sort">${[['recommended', 'Recommended'], ['difficulty', 'Difficulty'], ['level', 'Level'], ['length', 'Length'], ['title', 'Title']].map(([v, t]) => `<option value="${v}" ${L.sort === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
@@ -185,7 +230,6 @@ function viewLibrary() {
     $('#grid').innerHTML = list.length ? list.map(cardHtml).join('') : '<p class="empty" style="grid-column:1/-1">No stories match.</p>';
   };
   paint();
-  if ($('#langs')) $('#langs').addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b) { setLang(b.dataset.lang); viewLibrary(); } });
   $('#q').addEventListener('input', (e) => { L.q = e.target.value; paint(); });
   $('#sort').addEventListener('change', (e) => { L.sort = e.target.value; paint(); });
   $('#chips').addEventListener('click', (e) => {
@@ -252,7 +296,6 @@ async function openReader(id) {
     <div class="rbar bottom"><span>${entry.level}</span><div class="bar-prog rprog"><i id="pfill" style="width:0"></i></div><span class="pg" id="pg"></span></div></div>`;
   try { story = await loadStory(id); } catch (e) { toast('Could not load this story. Are you offline?'); location.hash = '#/'; return; }
   if (location.hash !== `#/read/${id}`) return; // navigated away while loading
-  if ((story.lang || 'fr') !== settings.lang) setLang(story.lang || 'fr');
 
   let listening = false, timer = null, relayoutT = null, ro = null;
   const P0 = progress()[id] || {};
@@ -268,7 +311,7 @@ async function openReader(id) {
       const rec = W[lemma] || (W[lemma] = {});
       if (!rec.looked && !rec.saved) rec.known = true;
     }
-    set(wkey(), W);
+    set('words', W);
   };
   const savePos = (info) => {
     const P = progress(); const p = P[id] || { secs: 0 };
@@ -320,53 +363,8 @@ async function openReader(id) {
   // ---- word sheet
   function showWord(i) {
     const t = reader.tokens[i]; const tk = t.tk; const info = story.lemmas[tk.l]; const sent = reader.sents[t.si];
-    const pos = tk.p || info.p; const gloss = tk.g || info.g;
     reader.highlightWord(i);
-    const W = words(); const rec = W[tk.l] || (W[tk.l] = {});
-    if (pos !== 'PROPN') { rec.looked = (rec.looked || 0) + 1; rec.known = false; set(wkey(), W); }
-    const surface = t.text;
-    const differs = tk.l.toLowerCase() !== surface.toLowerCase().replace(/’/g, "'");
-    let lemmaLine = '';
-    if (info.p === 'NOUN' && info.a) lemmaLine = `<span class="gender-${info.x}">${esc(artText(info, tk.l))}</span> · ${info.x === 'm' ? 'masculine' : 'feminine'} noun`;
-    else if (differs && pos !== 'PROPN') lemmaLine = `Dictionary form: ${esc(tk.l)}`;
-    if (info.p === 'NOUN' && info.a) lemmaLine += ` <button class="tchip sm" data-a="term" data-t="gender">gender ⓘ</button>`;
-    const exn = explainNote(tk.m);
-    const noteHtml = exn ? `<div class="note chips">${exn.chips.map((c) => `<button class="tchip" data-a="term" data-t="${c.key}"><b>${esc(c.label)}</b><small>${esc(TERMS[c.key].n)}</small></button>`).join('')}${exn.person ? `<span class="tperson">${esc(exn.person)}</span>` : ''}${exn.extra ? `<span class="tperson">${esc(exn.extra)}</span>` : ''}</div>` : (tk.m ? `<div class="note">${esc(tk.m)}</div>` : '');
-    const saved = !!rec.saved;
-    if (settings.auto === 'on' && tts.supported()) tts.speak(surface, { rate: settings.rate });
-    openSheet(`<div class="sh-head"><span class="sh-word">${esc(surface)}</span><button class="pos tl" data-a="term" data-t="${TERMS[pos] ? pos : ''}">${POS[pos] || pos.toLowerCase()}${TERMS[pos] ? ' ⓘ' : ''}</button></div>
-      <div class="gloss">${esc(gloss)}</div>
-      ${noteHtml}
-      <div class="tinfo" id="tinfo"></div>
-      ${lemmaLine ? `<div class="lemma-line">${lemmaLine}</div>` : ''}
-      <div class="actions">
-        <button class="btn" data-a="say">${ICON.speaker} Listen</button>
-        <button class="btn" data-a="sent">${ICON.sentence} Sentence</button>
-        <button class="btn" data-a="more">${ICON.more} Examples</button>
-        <button class="btn ${saved ? 'on' : ''}" data-a="save">${ICON.star} <span>${saved ? 'Saved' : 'Save'}</span></button></div>
-      <div class="extra" id="extra"></div>`,
-    { onClose: () => reader && reader.clearHighlights(), onClick: async (a, btn) => {
-      const extra = $('#extra', sheetEl);
-      if (a === 'term') { const box = $('#tinfo', sheetEl); const key = btn.dataset.t; box.innerHTML = box.dataset.k === key ? '' : termCard(key, settings.lang); box.dataset.k = box.dataset.k === key ? '' : key; return; }
-      if (a === 'say') { if (!tts.speak(surface, { rate: settings.rate })) toast(tts.status().text); else if (!tts.status().ok) toast(tts.status().text); }
-      if (a === 'sent') extra.innerHTML = `<div class="ex"><div class="fr">${esc(sent.fr)}</div><div class="en">${esc(sent.en)}</div></div>`;
-      if (a === 'more') {
-        const ex = await loadExamples();
-        const list = (ex[tk.l] || []).filter((x) => x.fr !== sent.fr).slice(0, 4);
-        extra.innerHTML = list.length ? list.map((x) => `<div class="ex"><div class="fr">${esc(x.fr)}</div><div class="en">${esc(x.en)}</div></div>`).join('')
-          : '<div class="muted">No other sentences with this word in the library yet.</div>';
-      }
-      if (a === 'save') {
-        const W2 = words(); const r = W2[tk.l] || (W2[tk.l] = {});
-        if (r.saved) { delete r.saved; delete r.ctx; btn.classList.remove('on'); $('span', btn).textContent = 'Save'; }
-        else {
-          r.saved = Date.now(); r.known = false;
-          r.ctx = { form: surface, g: gloss, p: pos, a: info.a ? artText(info, tk.l) : '', fr: sent.fr, en: sent.en, story: id };
-          btn.classList.add('on'); $('span', btn).textContent = 'Saved';
-        }
-        set(wkey(), W2);
-      }
-    } });
+    wordSheet({ tk, info, surface: t.text, sent, src: id, onClose: () => reader && reader.clearHighlights() });
   }
 
   // ---- sentence sheet (long-press)
@@ -439,7 +437,7 @@ async function openReader(id) {
   }
   const quizCleanup = () => { document.querySelectorAll('.quiz').forEach((n) => n.remove()); };
   $('#listen').addEventListener('click', () => (listening ? stopListen() : startListen()));
-  $('#back').addEventListener('click', () => { location.hash = '#/'; });
+  $('#back').addEventListener('click', () => { location.hash = homeHash; });
   $('#aa').addEventListener('click', () => {
     openSheet(`<div class="pos">Display</div>${displayControlsHtml()}${listenRowHtml()}`, { scrim: 'clear', tapClose: false });
     bindDisplayControls(sheetEl, () => { reader.layout(); updateBottom(); });
@@ -457,7 +455,7 @@ function viewSaved() {
   const items = Object.entries(W).filter(([, r]) => r.saved).sort((a, b) => b[1].saved - a[1].saved);
   const sents = get('sentences', []).slice().reverse();
   app.innerHTML = `<div class="view"><h1>Saved</h1>
-    <p class="muted" style="margin-top:-6px">${items.length} word${items.length === 1 ? '' : 's'} · ${sents.length} sentence${sents.length === 1 ? '' : 's'}. Spaced-repetition review arrives in the next milestone.</p>
+    <p class="muted" style="margin-top:-6px">${items.length} word${items.length === 1 ? '' : 's'} · ${sents.length} sentence${sents.length === 1 ? '' : 's'}. Words you look up come back as quick cards in the feed.</p>
     ${items.length ? items.map(([lemma, r]) => `<div class="list-item"><div class="li-top"><span class="li-w">${esc(r.ctx && r.ctx.a ? r.ctx.a : lemma)}</span><button class="x" data-w="${esc(lemma)}" aria-label="Remove">×</button></div>
       <div class="li-g">${esc(r.ctx ? r.ctx.g : '')}</div><div class="li-ctx">${esc(r.ctx ? r.ctx.fr : '')}</div></div>`).join('') : '<p class="empty">Tap a word while reading, then Save, and it will appear here.</p>'}
     ${sents.length ? '<h3 class="muted" style="font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:22px 0 10px">Sentences</h3>' : ''}
@@ -465,7 +463,7 @@ function viewSaved() {
     </div>${tabs('saved')}`;
   app.querySelector('.view').addEventListener('click', (e) => {
     const x = e.target.closest('.x'); if (!x) return;
-    if (x.dataset.w) { const w = words(); delete w[x.dataset.w].saved; delete w[x.dataset.w].ctx; set(wkey(), w); }
+    if (x.dataset.w) { const w = words(); delete w[x.dataset.w].saved; delete w[x.dataset.w].ctx; set('words', w); }
     if (x.dataset.s) set('sentences', get('sentences', []).filter((s) => s.fr !== x.dataset.s));
     viewSaved();
   });
@@ -480,17 +478,18 @@ function streak(days) {
   return n;
 }
 function viewStats() {
-  const P0 = progress(); const ids = new Set(lib.stories.filter(inLang).map((x) => x.id)); const P = Object.fromEntries(Object.entries(P0).filter(([k]) => ids.has(k))); const W = words(); const S = get('stats', { days: {} });
+  const P0 = progress(); const ids = new Set(lib.stories.map((x) => x.id)); const P = Object.fromEntries(Object.entries(P0).filter(([k]) => ids.has(k))); const W = words(); const S = get('stats', { days: {} });
   const totalSecs = Object.values(P).reduce((a, p) => a + (p.secs || 0), 0);
   const met = new Set();
-  lib.stories.filter(inLang).forEach((s) => { if (P[s.id] && P[s.id].pos > 0) s.lx.forEach((i) => met.add(lib.lemmas[i])); });
+  lib.stories.forEach((s) => { if (P[s.id] && P[s.id].pos > 0) s.lx.forEach((i) => met.add(lib.lemmas[i])); });
   Object.keys(W).forEach((l) => { if (W[l].looked) met.add(l); });
   const known = Object.values(W).filter((w) => w.known).length;
   const finished = Object.values(P).filter((p) => p.done).length;
   const tile = (n, label) => `<div class="stat"><b>${n}</b><span>${label}</span></div>`;
   app.innerHTML = `<div class="view"><h1>Progress</h1><div class="stats">
-    ${tile(Math.round(totalSecs / 60), 'minutes read')}${tile(Math.round((S.days[today()] || 0) / 60), 'minutes today')}
+    ${tile(Math.round(totalSecs / 60), 'minutes in stories')}${tile(Math.round((S.days[today()] || 0) / 60), 'minutes today')}
     ${tile(finished, 'stories finished')}${tile(streak(S.days), 'day streak')}
+    ${tile(Object.values((get('feed', {}).days) || {}).reduce((x, y) => x + y, 0), 'cards swiped')}${tile(Object.values((get('feed', {}).chat) || {}).reduce((x, y) => x + y, 0), 'chat episodes')}
     ${tile(met.size, 'words met')}${tile(known, 'words known')}</div>
     <p class="muted" style="line-height:1.45">A word counts as <b>known</b> when you finish a story without looking it up. Looking a word up (or saving it) moves it back to learning.</p></div>${tabs('stats')}`;
 }
@@ -499,9 +498,8 @@ function viewStats() {
 function viewSettings() {
   const v = tts.status();
   app.innerHTML = `<div class="view"><h1>Settings</h1>
-    ${new Set(lib.stories.map((x) => x.lang || 'fr')).size > 1 ? `<div class="panel"><h3>Language</h3><div class="row"><label>Learning</label><div class="seg" id="langseg">${[...new Set(lib.stories.map((x) => x.lang || 'fr'))].map((l) => `<button class="${settings.lang === l ? 'on' : ''}" data-lang="${l}">${LANGS[l] ? LANGS[l].name : l}</button>`).join('')}</div></div><div class="hint">Saved words and the library are kept separately for each language.</div></div>` : ''}
     <div class="panel"><h3>Help</h3><div class="row"><a class="btn" href="#/grammar">Grammar in plain English</a></div><div class="hint">What “subjunctive”, “past participle”, “imperfect” and the rest actually mean, with English examples.</div></div>
-    <div class="panel"><h3>Reading</h3>${displayControlsHtml()}<div class="sample" id="sample">${LANGS[settings.lang].sample}</div></div>
+    <div class="panel"><h3>Reading</h3>${displayControlsHtml()}<div class="sample" id="sample">Il fait beau à Paris. Léa mange un croissant.</div></div>
     <div class="panel"><h3>Listening</h3>
       ${listenRowHtml()}
       <div class="row"><label>Speech speed</label><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${settings.rate}"></div>
@@ -514,11 +512,10 @@ function viewSettings() {
       <div class="hint">Browsers can clear site data. Export your progress regularly and keep the file somewhere safe.</div>
       <div class="setting-btns"><button class="btn" id="exp">Export progress</button><button class="btn" id="imp">Import…</button><button class="btn" id="persist">Keep my data</button></div>
       <input type="file" id="file" accept="application/json,.json" hidden></div>
-    <p class="muted" style="font-size:13px">Lecture · milestone M3 preview · ${lib.stories.filter(inLang).length} stories</p></div>${tabs('settings')}`;
+    <p class="muted" style="font-size:13px">Lecture · milestone M3 preview · ${lib.stories.length} stories</p></div>${tabs('settings')}`;
   bindDisplayControls(app, () => {});
-  const ls = $('#langseg'); if (ls) ls.addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b) { setLang(b.dataset.lang); viewSettings(); } });
   $('#rate').addEventListener('input', (e) => { settings.rate = parseFloat(e.target.value); saveSettings(); });
-  $('#test').addEventListener('click', () => { if (!tts.speak(LANGS[settings.lang].test, { rate: settings.rate })) toast(tts.status().text); setTimeout(() => { const s = tts.status(); const el = $('#voice'); if (el) el.textContent = s.text; }, 400); });
+  $('#test').addEventListener('click', () => { if (!tts.speak('Bonjour ! Il fait beau à Paris aujourd’hui.', { rate: settings.rate })) toast(tts.status().text); setTimeout(() => { const s = tts.status(); const el = $('#voice'); if (el) el.textContent = s.text; }, 400); });
   $('#dl').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     if (!('caches' in window)) { toast('Offline storage is not available here.'); return; }
@@ -556,10 +553,10 @@ function viewSettings() {
   await initStore();
   settings = { ...DEFAULTS, ...get('settings', {}) };
   applySettings();
-  tts.setLang(settings.lang);
   ensureSheet();
   try { lib = await (await fetch('data/library.json')).json(); }
   catch (e) { app.innerHTML = '<div class="view"><p class="empty">Couldn’t load the library. Check your connection and reload.</p></div>'; return; }
+  feed = createFeed({ app, $, esc, get, set, tts, tabs, toast, wordSheet, words, today, streak, settings: () => settings, save: saveSettings, ICON });
   window.addEventListener('hashchange', route);
   route();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

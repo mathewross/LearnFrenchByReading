@@ -450,6 +450,10 @@ def main():
     for f in sorted(IMG_SRC.glob("*.svg")):
         if f.name not in used:
             warnings.append(f"{f.name} is not used by any story")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build_feed
+    feed, feed_errors = build_feed.build(stories) if stories else ({}, [])
+    errors += feed_errors
     if errors:
         print(f"BUILD FAILED: {len(errors)} problem(s)")
         for e in errors:
@@ -468,6 +472,7 @@ def main():
     for st in stories:
         (OUT / "stories" / f"{st['id']}.json").write_text(json.dumps(st, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "library.json").write_text(json.dumps(build_library(stories, series, None), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (OUT / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for old in OUT.glob("examples*.json"):
         old.unlink()
     for lg in sorted({st.get("lang", "fr") for st in stories}):

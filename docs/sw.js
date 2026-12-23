@@ -1,12 +1,12 @@
 // Service worker. VERSION is stamped by tools/build.py (hash of shipped files).
-const VERSION = '80b850ed67';
+const VERSION = '27a136152c';
 const SHELL_CACHE = 'lecture-shell-' + VERSION;
 const DATA_CACHE = 'lecture-data'; // library, examples and stories: stale-while-revalidate
 const SHELL = [
   './', 'index.html', 'css/style.css',
-  'js/app.js', 'js/grammar.js', 'js/store.js', 'js/tts.js', 'js/reader.js',
+  'js/app.js', 'js/grammar.js', 'js/feed.js', 'js/store.js', 'js/tts.js', 'js/reader.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
-  'data/library.json', 'data/examples.json',
+  'data/library.json', 'data/examples.json', 'data/feed.json',
 ];
 
 self.addEventListener('install', (e) => {
