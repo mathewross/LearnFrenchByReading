@@ -88,13 +88,21 @@ function ensureSheet() {
   document.body.append(scrimEl, sheetEl);
   scrimEl.addEventListener('click', closeSheet);
   sheetEl.addEventListener('click', (e) => {
+    if (e.target.closest('.sh-x')) { closeSheet(); return; }
     const b = e.target.closest('[data-a]');
     if (b) { if (sheetClick) sheetClick(b.dataset.a, b); return; }
     if (sheetTapClose && !e.target.closest('button,input,select,label,a')) closeSheet();
   });
+  // Feed and chats: a tap outside the sheet only closes it, a tap on another word switches to that word,
+  // and swiping to another card closes it. (The reader handles its own taps, see onTapAway.)
+  app.addEventListener('click', (e) => {
+    if (!sheetOpen || !e.target.closest('.feed, .fbar, .chat') || e.target.closest('.fw, .chat header a')) return;
+    e.preventDefault(); e.stopPropagation(); closeSheet();
+  }, true);
+  app.addEventListener('scroll', (e) => { if (sheetOpen && e.target.id === 'feed') closeSheet(); }, true);
 }
 function openSheet(html, { scrim = null, tapClose = true, onClick = null, onClose = null } = {}) {
-  sheetEl.innerHTML = html; sheetClick = onClick; sheetClosed = onClose; sheetTapClose = tapClose;
+  sheetEl.innerHTML = html + '<button class="sh-x" aria-label="Close">×</button>'; sheetClick = onClick; sheetClosed = onClose; sheetTapClose = tapClose;
   sheetEl.scrollTop = 0; sheetEl.classList.add('open'); sheetOpen = true;
   scrimEl.className = 'scrim' + (scrim ? ' on' : '');
   scrimEl.style.background = scrim === 'clear' ? 'transparent' : '';
